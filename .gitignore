@@ -1,4 +1,18 @@
 logs/*
 scripts/*
 frontend/**/node_modules/
-nul
+
+# Backend
+backend/target/
+backend/*.iml
+backend/.mvn/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -3,26 +3,66 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 You need to update it when executing the /init command.
 
+## 宪法
+
+应该称呼我为“老大”
+
 ## 项目概述
 
-这是一个新项目。代码库的结构和架构将随着项目的发展在此记录。
+Spring Boot 3 后端项目，基包 `com.framework`，Maven 构建，JDK 17。
 
 ## 开发命令
+
+```bash
+# 编译（在 backend/ 目录下执行）
+mvn clean compile
+
+# 打包（跳过测试）
+mvn clean package -DskipTests
+
+# 运行
+mvn spring-boot:run
+
+# 运行单个测试
+mvn test -Dtest=类名#方法名
+```
 
 ### 可用的mcp工具
 
 ## 架构说明
 
 ### 主要框架
-
-SpringBoot + MyBatis-Plus + Redis + PostgreSQL + RabbitMQ
-
-### 插件工具
-
-Jakarta Validation + Hutool + JoinWrapper + Swagger
+Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + Sa-Token + Knife4j + Hutool + Lombok + Maven + Jakarta Validation + Swagger + RabbitMQ + Slf4j
 
 ### 项目目录（该文本只允许扩展而非删除或修改）
+├── api/default_OpenAPI.json            # 项目运行后生成的swagger文档
 ├── backend/              # 后端（项目主体）
+│   ├── src/main/java/com/framework/
+│   │   ├── FrameworkApplication.java   # 启动类
+│   │   ├── common/                     # 公共模块
+│   │   │   ├── base/BaseEntity.java    # 实体基类（id, createTime, updateTime, deleted）
+│   │   │   ├── result/R.java           # 统一响应 R.ok() / R.fail()
+│   │   │   ├── result/ResultCode.java  # 状态码枚举
+│   │   │   ├── exception/              # BizException + GlobalExceptionHandler
+│   │   │   └── config/                 # MybatisPlus / Redis / Cors / AutoFill / SaToken 配置
+│   │   │       ├── SaTokenConfig.java      # StpInterface 实现（加载角色/权限）
+│   │   │       └── SaInterceptorConfig.java # 路由拦截器（白名单配置）
+│   │   └── module/                     # 业务模块（按模块划分 controller/service/mapper/entity/dto）
+│   │       ├── auth/                   # 认证模块
+│   │       │   ├── controller/AuthController.java  # 登录/注册/登出/用户信息
+│   │       │   ├── service/AuthService.java        # 认证服务接口
+│   │       │   ├── service/impl/AuthServiceImpl.java
+│   │       │   ├── dto/LoginDTO.java
+│   │       │   ├── dto/RegisterDTO.java
+│   │       │   ├── vo/LoginVO.java
+│   │       │   └── vo/UserInfoVO.java
+│   │       └── system/                 # 系统模块（RBAC 实体 + Mapper）
+│   │           ├── entity/             # SysUser / SysRole / SysUserRole / SysPermission / SysRolePermission
+│   │           └── mapper/             # 对应 BaseMapper 接口
+│   └── src/main/resources/
+│       ├── application.yml             # 主配置
+│       ├── application-dev.yml         # 开发环境配置
+│       └── mapper/                     # MyBatis XML 映射文件
 ├── docs/                 # 文档（开发过程中产生的计划文档）
 ├── frontend/             # 前端（非必要时可忽略）
 ├── logs/                 # 日志（统一用.log文件输出而非终端）
@@ -30,6 +70,15 @@ Jakarta Validation + Hutool + JoinWrapper + Swagger
 ├── ...
 └── CLAUDE.md             # 项目宪法（本文档）
 
+### 约定
+
+- 业务模块放在 `com.framework.module.{模块名}` 下，每个模块包含 controller / service / mapper / entity / dto
+- 实体类继承 `BaseEntity`，自动填充 createTime / updateTime
+- Controller 返回值统一使用 `R<T>` 包装
+- 业务异常抛出 `BizException`，由 `GlobalExceptionHandler` 统一处理
+- Mapper 接口继承 `MPJBaseMapper<T>`，联表查询必须使用 MPJ（MyBatis-Plus Join）的 `MPJLambdaWrapper`，禁止手写 XML 关联或原生 SQL 拼接
+- 认证鉴权使用 Sa-Token，token 通过 Redis 持久化
+
 ## 注意事项
 
-- 这是一个空仓库。请在添加代码和建立模式时更新此文件。
+- 新增业务模块时请同步扩展上方项目目录树。
