@@ -11,7 +11,7 @@ public class FrameworkApplication {
 
     public static void main(String[] args) {
         Environment env = SpringApplication.run(FrameworkApplication.class, args).getEnvironment();
-        String port = env.getProperty("server.port", "8080");
+        String port = env.getProperty("server.port", "8888");
         log.info("Swagger Doc: http://localhost:{}/doc.html", port);
     }
 }

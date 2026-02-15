@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8888
 
 spring:
   profiles:
@@ -34,6 +34,16 @@ sa-token:
   is-concurrent: true
   token-style: uuid
   is-log: false
+
+# Springdoc 分组
+springdoc:
+  group-configs:
+    - group: auth
+      display-name: 认证管理
+      packages-to-scan: com.framework.module.auth.controller
+    - group: system
+      display-name: 系统管理
+      packages-to-scan: com.framework.module.system.controller
 
 # Knife4j
 knife4j:

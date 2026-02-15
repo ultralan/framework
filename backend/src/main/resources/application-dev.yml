@@ -1,6 +1,6 @@
-# OpenAPI JSON 导出路径（相对于工作目录）
+# OpenAPI JSON 导出目录（相对于工作目录）
 openapi:
-  export-path: api/default_OpenAPI.json
+  export-dir: api
 
 spring:
   # MySQL
