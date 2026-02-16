@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "*",
-      "Bash(*)"
+      "Bash(*)",
+      "mcp__postgres__query"
     ]
   }
 }

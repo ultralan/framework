@@ -45,4 +45,5 @@ public class AuthController {
     public R<UserInfoVO> info() {
         return R.ok(authService.getUserInfo());
     }
+
 }

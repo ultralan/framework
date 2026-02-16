@@ -1,111 +1,97 @@
 {
-  "openapi": "3.0.1",
-  "info": {
-    "title": "OpenAPI definition",
-    "version": "v0"
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
   },
-  "servers": [
-    {
-      "url": "http://localhost:8888",
-      "description": "Generated server url"
-    }
-  ],
-  "paths": {
-    "/system/user/{id}": {
-      "get": {
-        "tags": [
-          "用户管理"
-        ],
-        "summary": "用户详情",
-        "operationId": "detail",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+  "servers" : [ {
+    "url" : "http://localhost:8888",
+    "description" : "Generated server url"
+  } ],
+  "paths" : {
+    "/system/user/{id}" : {
+      "get" : {
+        "tags" : [ "用户管理" ],
+        "summary" : "用户详情",
+        "operationId" : "detail",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RSysUserVO"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RSysUserVO"
                 }
               }
             }
           }
         }
       },
-      "put": {
-        "tags": [
-          "用户管理"
-        ],
-        "summary": "修改用户",
-        "operationId": "update",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+      "put" : {
+        "tags" : [ "用户管理" ],
+        "summary" : "修改用户",
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SysUserUpdateDTO"
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysUserUpdateDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
           }
         }
       },
-      "delete": {
-        "tags": [
-          "用户管理"
-        ],
-        "summary": "删除用户",
-        "operationId": "delete",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+      "delete" : {
+        "tags" : [ "用户管理" ],
+        "summary" : "删除用户",
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -113,45 +99,41 @@
         }
       }
     },
-    "/system/user/{id}/roles": {
-      "put": {
-        "tags": [
-          "用户管理"
-        ],
-        "summary": "分配角色",
-        "operationId": "assignRoles",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+    "/system/user/{id}/roles" : {
+      "put" : {
+        "tags" : [ "用户管理" ],
+        "summary" : "分配角色",
+        "operationId" : "assignRoles",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "format": "int64"
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "integer",
+                  "format" : "int64"
                 }
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -159,31 +141,27 @@
         }
       }
     },
-    "/system/user/{id}/resetPwd": {
-      "put": {
-        "tags": [
-          "用户管理"
-        ],
-        "summary": "重置密码",
-        "operationId": "resetPwd",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+    "/system/user/{id}/resetPwd" : {
+      "put" : {
+        "tags" : [ "用户管理" ],
+        "summary" : "重置密码",
+        "operationId" : "resetPwd",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -191,71 +169,63 @@
         }
       }
     },
-    "/system/role/{id}": {
-      "put": {
-        "tags": [
-          "角色管理"
-        ],
-        "summary": "修改角色",
-        "operationId": "update_1",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+    "/system/role/{id}" : {
+      "put" : {
+        "tags" : [ "角色管理" ],
+        "summary" : "修改角色",
+        "operationId" : "update_1",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SysRoleDTO"
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysRoleDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
           }
         }
       },
-      "delete": {
-        "tags": [
-          "角色管理"
-        ],
-        "summary": "删除角色",
-        "operationId": "delete_1",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+      "delete" : {
+        "tags" : [ "角色管理" ],
+        "summary" : "删除角色",
+        "operationId" : "delete_1",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -263,45 +233,41 @@
         }
       }
     },
-    "/system/role/{id}/permissions": {
-      "put": {
-        "tags": [
-          "角色管理"
-        ],
-        "summary": "分配权限",
-        "operationId": "assignPermissions",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+    "/system/role/{id}/permissions" : {
+      "put" : {
+        "tags" : [ "角色管理" ],
+        "summary" : "分配权限",
+        "operationId" : "assignPermissions",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "format": "int64"
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "integer",
+                  "format" : "int64"
                 }
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -309,71 +275,63 @@
         }
       }
     },
-    "/system/permission/{id}": {
-      "put": {
-        "tags": [
-          "权限管理"
-        ],
-        "summary": "修改权限",
-        "operationId": "update_2",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+    "/system/permission/{id}" : {
+      "put" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "修改权限",
+        "operationId" : "update_2",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SysPermissionDTO"
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysPermissionDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
           }
         }
       },
-      "delete": {
-        "tags": [
-          "权限管理"
-        ],
-        "summary": "删除权限",
-        "operationId": "delete_2",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+      "delete" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "删除权限",
+        "operationId" : "delete_2",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -381,30 +339,63 @@
         }
       }
     },
-    "/system/role": {
-      "post": {
-        "tags": [
-          "角色管理"
-        ],
-        "summary": "新增角色",
-        "operationId": "add",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SysRoleDTO"
+    "/system/oss-config/{id}" : {
+      "put" : {
+        "tags" : [ "OSS 配置管理" ],
+        "summary" : "修改配置",
+        "operationId" : "update_3",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OssConfigDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "OSS 配置管理" ],
+        "summary" : "删除配置",
+        "operationId" : "delete_3",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -412,30 +403,63 @@
         }
       }
     },
-    "/system/permission": {
-      "post": {
-        "tags": [
-          "权限管理"
-        ],
-        "summary": "新增权限",
-        "operationId": "add_1",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SysPermissionDTO"
+    "/system/llm-config/{id}" : {
+      "put" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "修改配置",
+        "operationId" : "update_4",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LlmConfigDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "删除配置",
+        "operationId" : "delete_4",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -443,30 +467,28 @@
         }
       }
     },
-    "/auth/register": {
-      "post": {
-        "tags": [
-          "认证管理"
-        ],
-        "summary": "注册",
-        "operationId": "register",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RegisterDTO"
+    "/system/role" : {
+      "post" : {
+        "tags" : [ "角色管理" ],
+        "summary" : "新增角色",
+        "operationId" : "add",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysRoleDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -474,51 +496,28 @@
         }
       }
     },
-    "/auth/logout": {
-      "post": {
-        "tags": [
-          "认证管理"
-        ],
-        "summary": "登出",
-        "operationId": "logout",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RVoid"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/auth/login": {
-      "post": {
-        "tags": [
-          "认证管理"
-        ],
-        "summary": "登录",
-        "operationId": "login",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LoginDTO"
+    "/system/permission" : {
+      "post" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "新增权限",
+        "operationId" : "add_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysPermissionDTO"
               }
             }
           },
-          "required": true
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RLoginVO"
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -526,30 +525,28 @@
         }
       }
     },
-    "/system/user/page": {
-      "get": {
-        "tags": [
-          "用户管理"
-        ],
-        "summary": "分页查询用户",
-        "operationId": "page",
-        "parameters": [
-          {
-            "name": "dto",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/SysUserPageDTO"
+    "/system/oss-config" : {
+      "post" : {
+        "tags" : [ "OSS 配置管理" ],
+        "summary" : "新增配置",
+        "operationId" : "add_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OssConfigDTO"
+              }
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RPageSysUserVO"
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -557,30 +554,28 @@
         }
       }
     },
-    "/system/role/page": {
-      "get": {
-        "tags": [
-          "角色管理"
-        ],
-        "summary": "分页查询角色",
-        "operationId": "page_1",
-        "parameters": [
-          {
-            "name": "dto",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/SysRolePageDTO"
+    "/system/llm-config" : {
+      "post" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "新增配置",
+        "operationId" : "add_3",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LlmConfigDTO"
+              }
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RPageSysRoleVO"
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -588,20 +583,28 @@
         }
       }
     },
-    "/system/role/list": {
-      "get": {
-        "tags": [
-          "角色管理"
-        ],
-        "summary": "全量角色列表",
-        "operationId": "list",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RListSysRoleVO"
+    "/auth/register" : {
+      "post" : {
+        "tags" : [ "认证管理" ],
+        "summary" : "注册",
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RegisterDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -609,20 +612,18 @@
         }
       }
     },
-    "/system/permission/list": {
-      "get": {
-        "tags": [
-          "权限管理"
-        ],
-        "summary": "全量权限列表",
-        "operationId": "list_1",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RListSysPermissionVO"
+    "/auth/logout" : {
+      "post" : {
+        "tags" : [ "认证管理" ],
+        "summary" : "登出",
+        "operationId" : "logout",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
                 }
               }
             }
@@ -630,553 +631,860 @@
         }
       }
     },
-    "/auth/info": {
-      "get": {
-        "tags": [
-          "认证管理"
-        ],
-        "summary": "获取当前用户信息",
-        "operationId": "info",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/RUserInfoVO"
+    "/auth/login" : {
+      "post" : {
+        "tags" : [ "认证管理" ],
+        "summary" : "登录",
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RLoginVO"
                 }
               }
             }
           }
         }
       }
-    }
-  },
-  "components": {
-    "schemas": {
-      "SysUserUpdateDTO": {
-        "type": "object",
-        "properties": {
-          "nickname": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32"
+    },
+    "/system/user/page" : {
+      "get" : {
+        "tags" : [ "用户管理" ],
+        "summary" : "分页查询用户",
+        "operationId" : "page",
+        "parameters" : [ {
+          "name" : "dto",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/SysUserPageDTO"
           }
-        }
-      },
-      "RVoid": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "type": "object"
-          }
-        }
-      },
-      "SysRoleDTO": {
-        "required": [
-          "roleKey",
-          "roleName"
-        ],
-        "type": "object",
-        "properties": {
-          "roleKey": {
-            "type": "string"
-          },
-          "roleName": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
-      "SysPermissionDTO": {
-        "required": [
-          "permKey",
-          "permName"
-        ],
-        "type": "object",
-        "properties": {
-          "permKey": {
-            "type": "string"
-          },
-          "permName": {
-            "type": "string"
-          }
-        }
-      },
-      "RegisterDTO": {
-        "required": [
-          "password",
-          "username"
-        ],
-        "type": "object",
-        "properties": {
-          "username": {
-            "maxLength": 32,
-            "minLength": 3,
-            "type": "string"
-          },
-          "password": {
-            "maxLength": 32,
-            "minLength": 6,
-            "type": "string"
-          },
-          "nickname": {
-            "type": "string"
-          }
-        }
-      },
-      "LoginDTO": {
-        "required": [
-          "password",
-          "username"
-        ],
-        "type": "object",
-        "properties": {
-          "username": {
-            "type": "string"
-          },
-          "password": {
-            "maxLength": 32,
-            "minLength": 6,
-            "type": "string"
-          }
-        }
-      },
-      "LoginVO": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string"
-          },
-          "userId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "username": {
-            "type": "string"
-          },
-          "nickname": {
-            "type": "string"
-          }
-        }
-      },
-      "RLoginVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "$ref": "#/components/schemas/LoginVO"
-          }
-        }
-      },
-      "RSysUserVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "$ref": "#/components/schemas/SysUserVO"
-          }
-        }
-      },
-      "SysUserVO": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "username": {
-            "type": "string"
-          },
-          "nickname": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "createTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "roles": {
-            "type": "array",
-            "items": {
-              "type": "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RPageSysUserVO"
+                }
+              }
             }
           }
         }
-      },
-      "SysUserPageDTO": {
-        "type": "object",
-        "properties": {
-          "pageNum": {
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "pageSize": {
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "username": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32"
+      }
+    },
+    "/system/role/page" : {
+      "get" : {
+        "tags" : [ "角色管理" ],
+        "summary" : "分页查询角色",
+        "operationId" : "page_1",
+        "parameters" : [ {
+          "name" : "dto",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/SysRolePageDTO"
           }
-        }
-      },
-      "OrderItem": {
-        "type": "object",
-        "properties": {
-          "column": {
-            "type": "string"
-          },
-          "asc": {
-            "type": "boolean"
-          }
-        }
-      },
-      "PageSysUserVO": {
-        "type": "object",
-        "properties": {
-          "records": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SysUserVO"
-            }
-          },
-          "total": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "size": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "current": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "orders": {
-            "type": "array",
-            "writeOnly": true,
-            "items": {
-              "$ref": "#/components/schemas/OrderItem"
-            }
-          },
-          "optimizeCountSql": {
-            "$ref": "#/components/schemas/PageSysUserVO"
-          },
-          "searchCount": {
-            "$ref": "#/components/schemas/PageSysUserVO"
-          },
-          "optimizeJoinOfCountSql": {
-            "type": "boolean",
-            "writeOnly": true
-          },
-          "maxLimit": {
-            "type": "integer",
-            "format": "int64",
-            "writeOnly": true
-          },
-          "countId": {
-            "type": "string",
-            "writeOnly": true
-          },
-          "pages": {
-            "type": "integer",
-            "format": "int64"
-          }
-        }
-      },
-      "RPageSysUserVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "$ref": "#/components/schemas/PageSysUserVO"
-          }
-        }
-      },
-      "SysRolePageDTO": {
-        "type": "object",
-        "properties": {
-          "pageNum": {
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "pageSize": {
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "roleName": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
-      "PageSysRoleVO": {
-        "type": "object",
-        "properties": {
-          "records": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SysRoleVO"
-            }
-          },
-          "total": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "size": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "current": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "orders": {
-            "type": "array",
-            "writeOnly": true,
-            "items": {
-              "$ref": "#/components/schemas/OrderItem"
-            }
-          },
-          "optimizeCountSql": {
-            "$ref": "#/components/schemas/PageSysRoleVO"
-          },
-          "searchCount": {
-            "$ref": "#/components/schemas/PageSysRoleVO"
-          },
-          "optimizeJoinOfCountSql": {
-            "type": "boolean",
-            "writeOnly": true
-          },
-          "maxLimit": {
-            "type": "integer",
-            "format": "int64",
-            "writeOnly": true
-          },
-          "countId": {
-            "type": "string",
-            "writeOnly": true
-          },
-          "pages": {
-            "type": "integer",
-            "format": "int64"
-          }
-        }
-      },
-      "RPageSysRoleVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "$ref": "#/components/schemas/PageSysRoleVO"
-          }
-        }
-      },
-      "SysRoleVO": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "roleKey": {
-            "type": "string"
-          },
-          "roleName": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "createTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "permissions": {
-            "type": "array",
-            "items": {
-              "type": "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RPageSysRoleVO"
+                }
+              }
             }
           }
         }
-      },
-      "RListSysRoleVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SysRoleVO"
+      }
+    },
+    "/system/role/list" : {
+      "get" : {
+        "tags" : [ "角色管理" ],
+        "summary" : "全量角色列表",
+        "operationId" : "list",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListSysRoleVO"
+                }
+              }
             }
           }
         }
-      },
-      "RListSysPermissionVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SysPermissionVO"
+      }
+    },
+    "/system/permission/list" : {
+      "get" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "全量权限列表",
+        "operationId" : "list_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListSysPermissionVO"
+                }
+              }
             }
           }
         }
-      },
-      "SysPermissionVO": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "permKey": {
-            "type": "string"
-          },
-          "permName": {
-            "type": "string"
-          },
-          "createTime": {
-            "type": "string",
-            "format": "date-time"
-          }
-        }
-      },
-      "RUserInfoVO": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "msg": {
-            "type": "string"
-          },
-          "data": {
-            "$ref": "#/components/schemas/UserInfoVO"
-          }
-        }
-      },
-      "UserInfoVO": {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "username": {
-            "type": "string"
-          },
-          "nickname": {
-            "type": "string"
-          },
-          "roles": {
-            "type": "array",
-            "items": {
-              "type": "string"
+      }
+    },
+    "/system/oss-config/list" : {
+      "get" : {
+        "tags" : [ "OSS 配置管理" ],
+        "summary" : "配置列表",
+        "operationId" : "list_2",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListOssConfigVO"
+                }
+              }
             }
-          },
-          "permissions": {
-            "type": "array",
-            "items": {
-              "type": "string"
+          }
+        }
+      }
+    },
+    "/system/llm-config/list" : {
+      "get" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "配置列表",
+        "operationId" : "list_3",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListLlmConfigVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/info" : {
+      "get" : {
+        "tags" : [ "认证管理" ],
+        "summary" : "获取当前用户信息",
+        "operationId" : "info",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RUserInfoVO"
+                }
+              }
             }
           }
         }
       }
     }
   },
-  "x-openapi": {
-    "x-setting": {
-      "customCode": 200,
-      "language": "zh-CN",
-      "enableSwaggerModels": true,
-      "swaggerModelName": "Swagger Models",
-      "enableReloadCacheParameter": false,
-      "enableAfterScript": true,
-      "enableDocumentManage": true,
-      "enableVersion": false,
-      "enableRequestCache": true,
-      "enableFilterMultipartApis": false,
-      "enableFilterMultipartApiMethodType": "POST",
-      "enableHost": false,
-      "enableHostText": "",
-      "enableDynamicParameter": false,
-      "enableDebug": true,
-      "enableFooter": true,
-      "enableFooterCustom": false,
-      "enableSearch": true,
-      "enableOpenApi": true,
-      "enableHomeCustom": false,
-      "enableGroup": true,
-      "enableResponseCode": true
+  "components" : {
+    "schemas" : {
+      "SysUserUpdateDTO" : {
+        "type" : "object",
+        "properties" : {
+          "nickname" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "RVoid" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "object"
+          }
+        }
+      },
+      "SysRoleDTO" : {
+        "required" : [ "roleKey", "roleName" ],
+        "type" : "object",
+        "properties" : {
+          "roleKey" : {
+            "type" : "string"
+          },
+          "roleName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "SysPermissionDTO" : {
+        "required" : [ "permKey", "permName" ],
+        "type" : "object",
+        "properties" : {
+          "permKey" : {
+            "type" : "string"
+          },
+          "permName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "OssConfigDTO" : {
+        "required" : [ "provider" ],
+        "type" : "object",
+        "properties" : {
+          "provider" : {
+            "type" : "string"
+          },
+          "endpoint" : {
+            "type" : "string"
+          },
+          "region" : {
+            "type" : "string"
+          },
+          "accessKey" : {
+            "type" : "string"
+          },
+          "secretKey" : {
+            "type" : "string"
+          },
+          "bucket" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LlmConfigDTO" : {
+        "required" : [ "provider" ],
+        "type" : "object",
+        "properties" : {
+          "provider" : {
+            "type" : "string"
+          },
+          "apiUrl" : {
+            "type" : "string"
+          },
+          "apiKey" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RegisterDTO" : {
+        "required" : [ "password", "username" ],
+        "type" : "object",
+        "properties" : {
+          "username" : {
+            "maxLength" : 32,
+            "minLength" : 3,
+            "type" : "string"
+          },
+          "password" : {
+            "maxLength" : 32,
+            "minLength" : 6,
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoginDTO" : {
+        "required" : [ "password", "username" ],
+        "type" : "object",
+        "properties" : {
+          "username" : {
+            "type" : "string"
+          },
+          "password" : {
+            "maxLength" : 32,
+            "minLength" : 6,
+            "type" : "string"
+          }
+        }
+      },
+      "LoginVO" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string"
+          },
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RLoginVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/LoginVO"
+          }
+        }
+      },
+      "RSysUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/SysUserVO"
+          }
+        }
+      },
+      "SysUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "roles" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "SysUserPageDTO" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageSize" : {
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "OrderItem" : {
+        "type" : "object",
+        "properties" : {
+          "column" : {
+            "type" : "string"
+          },
+          "asc" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PageSysUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SysUserVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "current" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "orders" : {
+            "type" : "array",
+            "writeOnly" : true,
+            "items" : {
+              "$ref" : "#/components/schemas/OrderItem"
+            }
+          },
+          "optimizeCountSql" : {
+            "$ref" : "#/components/schemas/PageSysUserVO"
+          },
+          "searchCount" : {
+            "$ref" : "#/components/schemas/PageSysUserVO"
+          },
+          "optimizeJoinOfCountSql" : {
+            "type" : "boolean",
+            "writeOnly" : true
+          },
+          "maxLimit" : {
+            "type" : "integer",
+            "format" : "int64",
+            "writeOnly" : true
+          },
+          "countId" : {
+            "type" : "string",
+            "writeOnly" : true
+          },
+          "pages" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "RPageSysUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageSysUserVO"
+          }
+        }
+      },
+      "SysRolePageDTO" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageSize" : {
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "roleName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageSysRoleVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SysRoleVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "current" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "orders" : {
+            "type" : "array",
+            "writeOnly" : true,
+            "items" : {
+              "$ref" : "#/components/schemas/OrderItem"
+            }
+          },
+          "optimizeCountSql" : {
+            "$ref" : "#/components/schemas/PageSysRoleVO"
+          },
+          "searchCount" : {
+            "$ref" : "#/components/schemas/PageSysRoleVO"
+          },
+          "optimizeJoinOfCountSql" : {
+            "type" : "boolean",
+            "writeOnly" : true
+          },
+          "maxLimit" : {
+            "type" : "integer",
+            "format" : "int64",
+            "writeOnly" : true
+          },
+          "countId" : {
+            "type" : "string",
+            "writeOnly" : true
+          },
+          "pages" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "RPageSysRoleVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageSysRoleVO"
+          }
+        }
+      },
+      "SysRoleVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "roleKey" : {
+            "type" : "string"
+          },
+          "roleName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "permissions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "RListSysRoleVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SysRoleVO"
+            }
+          }
+        }
+      },
+      "RListSysPermissionVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SysPermissionVO"
+            }
+          }
+        }
+      },
+      "SysPermissionVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "permKey" : {
+            "type" : "string"
+          },
+          "permName" : {
+            "type" : "string"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OssConfigVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "provider" : {
+            "type" : "string"
+          },
+          "endpoint" : {
+            "type" : "string"
+          },
+          "region" : {
+            "type" : "string"
+          },
+          "accessKey" : {
+            "type" : "string"
+          },
+          "secretKey" : {
+            "type" : "string"
+          },
+          "bucket" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RListOssConfigVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OssConfigVO"
+            }
+          }
+        }
+      },
+      "LlmConfigVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "provider" : {
+            "type" : "string"
+          },
+          "apiUrl" : {
+            "type" : "string"
+          },
+          "apiKey" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RListLlmConfigVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LlmConfigVO"
+            }
+          }
+        }
+      },
+      "RUserInfoVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/UserInfoVO"
+          }
+        }
+      },
+      "UserInfoVO" : {
+        "type" : "object",
+        "properties" : {
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "roles" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "permissions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-openapi" : {
+    "x-setting" : {
+      "customCode" : 200,
+      "language" : "zh-CN",
+      "enableSwaggerModels" : true,
+      "swaggerModelName" : "Swagger Models",
+      "enableReloadCacheParameter" : false,
+      "enableAfterScript" : true,
+      "enableDocumentManage" : true,
+      "enableVersion" : false,
+      "enableRequestCache" : true,
+      "enableFilterMultipartApis" : false,
+      "enableFilterMultipartApiMethodType" : "POST",
+      "enableHost" : false,
+      "enableHostText" : "",
+      "enableDynamicParameter" : false,
+      "enableDebug" : true,
+      "enableFooter" : true,
+      "enableFooterCustom" : false,
+      "enableSearch" : true,
+      "enableOpenApi" : true,
+      "enableHomeCustom" : false,
+      "enableGroup" : true,
+      "enableResponseCode" : true
     },
-    "x-markdownFiles": []
+    "x-markdownFiles" : [ ]
   }
 }

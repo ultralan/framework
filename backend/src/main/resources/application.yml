@@ -35,16 +35,6 @@ sa-token:
   token-style: uuid
   is-log: false
 
-# Springdoc 分组
-springdoc:
-  group-configs:
-    - group: auth
-      display-name: 认证管理
-      packages-to-scan: com.framework.module.auth.controller
-    - group: system
-      display-name: 系统管理
-      packages-to-scan: com.framework.module.system.controller
-
 # Knife4j
 knife4j:
   enable: true

@@ -1,0 +1,246 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8888",
+    "description" : "Generated server url"
+  } ],
+  "paths" : {
+    "/system/llm-config/{id}" : {
+      "put" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "修改配置",
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LlmConfigDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "删除配置",
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/llm-config" : {
+      "post" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "新增配置",
+        "operationId" : "add",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LlmConfigDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/llm-config/list" : {
+      "get" : {
+        "tags" : [ "LLM 配置管理" ],
+        "summary" : "配置列表",
+        "operationId" : "list",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListLlmConfigVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "LlmConfigDTO" : {
+        "required" : [ "provider" ],
+        "type" : "object",
+        "properties" : {
+          "provider" : {
+            "type" : "string"
+          },
+          "apiUrl" : {
+            "type" : "string"
+          },
+          "apiKey" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RVoid" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "object"
+          }
+        }
+      },
+      "LlmConfigVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "provider" : {
+            "type" : "string"
+          },
+          "apiUrl" : {
+            "type" : "string"
+          },
+          "apiKey" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RListLlmConfigVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LlmConfigVO"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-openapi" : {
+    "x-setting" : {
+      "customCode" : 200,
+      "language" : "zh-CN",
+      "enableSwaggerModels" : true,
+      "swaggerModelName" : "Swagger Models",
+      "enableReloadCacheParameter" : false,
+      "enableAfterScript" : true,
+      "enableDocumentManage" : true,
+      "enableVersion" : false,
+      "enableRequestCache" : true,
+      "enableFilterMultipartApis" : false,
+      "enableFilterMultipartApiMethodType" : "POST",
+      "enableHost" : false,
+      "enableHostText" : "",
+      "enableDynamicParameter" : false,
+      "enableDebug" : true,
+      "enableFooter" : true,
+      "enableFooterCustom" : false,
+      "enableSearch" : true,
+      "enableOpenApi" : true,
+      "enableHomeCustom" : false,
+      "enableGroup" : true,
+      "enableResponseCode" : true
+    },
+    "x-markdownFiles" : [ ]
+  }
+}

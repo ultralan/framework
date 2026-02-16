@@ -1,0 +1,220 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8888",
+    "description" : "Generated server url"
+  } ],
+  "paths" : {
+    "/system/permission/{id}" : {
+      "put" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "修改权限",
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysPermissionDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "删除权限",
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/permission" : {
+      "post" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "新增权限",
+        "operationId" : "add",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SysPermissionDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/permission/list" : {
+      "get" : {
+        "tags" : [ "权限管理" ],
+        "summary" : "全量权限列表",
+        "operationId" : "list",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListSysPermissionVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "SysPermissionDTO" : {
+        "required" : [ "permKey", "permName" ],
+        "type" : "object",
+        "properties" : {
+          "permKey" : {
+            "type" : "string"
+          },
+          "permName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RVoid" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "object"
+          }
+        }
+      },
+      "RListSysPermissionVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SysPermissionVO"
+            }
+          }
+        }
+      },
+      "SysPermissionVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "permKey" : {
+            "type" : "string"
+          },
+          "permName" : {
+            "type" : "string"
+          },
+          "createTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      }
+    }
+  },
+  "x-openapi" : {
+    "x-setting" : {
+      "customCode" : 200,
+      "language" : "zh-CN",
+      "enableSwaggerModels" : true,
+      "swaggerModelName" : "Swagger Models",
+      "enableReloadCacheParameter" : false,
+      "enableAfterScript" : true,
+      "enableDocumentManage" : true,
+      "enableVersion" : false,
+      "enableRequestCache" : true,
+      "enableFilterMultipartApis" : false,
+      "enableFilterMultipartApiMethodType" : "POST",
+      "enableHost" : false,
+      "enableHostText" : "",
+      "enableDynamicParameter" : false,
+      "enableDebug" : true,
+      "enableFooter" : true,
+      "enableFooterCustom" : false,
+      "enableSearch" : true,
+      "enableOpenApi" : true,
+      "enableHomeCustom" : false,
+      "enableGroup" : true,
+      "enableResponseCode" : true
+    },
+    "x-markdownFiles" : [ ]
+  }
+}

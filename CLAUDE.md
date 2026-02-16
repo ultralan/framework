@@ -37,7 +37,7 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 ### 项目目录（该文本只允许扩展而非删除或修改）
 ├── api/                                # 项目运行后生成的swagger文档
 │   ├── default_OpenAPI.json            # 全量文档
-│   ├── system_OpenAPI.json             # system模块文档
+│   ├── system-role_OpenAPI.json             # system模块下role相关接口文档
 │   └── ...
 ├── backend/                            # 后端（项目主体）
 │   ├── src/main/java/com/framework/
@@ -49,22 +49,12 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 │   │   │   ├── result/ResultCode.java  # 状态码枚举
 │   │   │   ├── llm/                    # LLM 服务抽象层（策略模式）
 │   │   │   │   ├── LlmService.java     # 策略接口
-│   │   │   │   ├── LlmProperties.java  # 配置属性（YAML fallback）
 │   │   │   │   ├── LlmConfig.java      # 策略工厂（优先DB，fallback YAML）
-│   │   │   │   ├── LlmConfigEntity.java # 配置实体（sys_llm_config）
-│   │   │   │   ├── LlmConfigMapper.java # 配置 Mapper
-│   │   │   │   ├── LlmMessage.java     # 消息 DTO
-│   │   │   │   ├── LlmExceptionAnalyzer.java # 异步异常分析器
-│   │   │   │   └── impl/              # 各供应商实现
-│   │   │   │       └── VolcanoLlmService.java # 火山引擎（豆包）
+│   │   │   │   └── ...
 │   │   │   ├── oss/                    # OSS 服务抽象层（策略模式）
 │   │   │   │   ├── OssService.java     # 策略接口
-│   │   │   │   ├── OssProperties.java  # 配置属性（YAML fallback）
 │   │   │   │   ├── OssConfig.java      # 策略工厂（优先DB，fallback YAML）
-│   │   │   │   ├── OssConfigEntity.java # 配置实体（sys_oss_config）
-│   │   │   │   ├── OssConfigMapper.java # 配置 Mapper
-│   │   │   │   └── impl/              # 各供应商实现
-│   │   │   │       └── S3OssService.java # AWS S3（兼容 MinIO）
+│   │   │   │   └── ...
 │   │   │   ├── exception/              # BizException + GlobalExceptionHandler
 │   │   │   └── config/                 # MybatisPlus / Redis / Cors / AutoFill / SaToken 配置
 │   │   │       ├── SaTokenConfig.java  # StpInterface 实现（加载角色/权限）

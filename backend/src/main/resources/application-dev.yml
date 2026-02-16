@@ -2,13 +2,6 @@
 openapi:
   export-dir: api
 
-# AI 服务配置
-ai:
-  provider: volcano
-  volcano:
-    api-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
-    api-key: 0d964ae8-626d-4d73-a0b3-5a3f858a009c
-    model: doubao-1-5-lite-32k-250115
 
 spring:
   # MySQL
