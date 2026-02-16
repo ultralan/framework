@@ -47,6 +47,14 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 │   │   │   ├── base/PageQuery.java     # 分页查询基类（pageNum / pageSize）
 │   │   │   ├── result/R.java           # 统一响应 R.ok() / R.fail()
 │   │   │   ├── result/ResultCode.java  # 状态码枚举
+│   │   │   ├── ai/                     # AI 服务抽象层（策略模式）
+│   │   │   │   ├── AiService.java      # 策略接口
+│   │   │   │   ├── AiProperties.java   # 配置属性
+│   │   │   │   ├── AiConfig.java       # 策略工厂（按 provider 注入实现）
+│   │   │   │   ├── AiMessage.java      # 消息 DTO
+│   │   │   │   ├── AiExceptionAnalyzer.java # 异步异常分析器
+│   │   │   │   └── impl/              # 各供应商实现
+│   │   │   │       └── VolcanoAiService.java # 火山引擎（豆包）
 │   │   │   ├── exception/              # BizException + GlobalExceptionHandler
 │   │   │   └── config/                 # MybatisPlus / Redis / Cors / AutoFill / SaToken 配置
 │   │   │       ├── SaTokenConfig.java  # StpInterface 实现（加载角色/权限）
