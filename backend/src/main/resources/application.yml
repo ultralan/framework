@@ -61,6 +61,21 @@ framework:
       l1-expire-seconds: 60
       l2-expire-seconds: 3600
 
+  # 消息队列配置
+  mq:
+    type: disruptor            # disruptor / rabbitmq
+    consumer-threads: 2
+    disruptor:
+      buffer-size: 1024        # 必须是2的幂
+      producer-type: multi     # single / multi
+      wait-strategy: blocking  # blocking / busy_spin / yielding / sleeping
+      exception-handler: continue  # continue / terminate / retry
+      shutdown-timeout: 30s
+    rabbitmq:
+      enabled: false
+      default-exchange: "framework.direct"
+      ack-mode: auto           # none / auto / manual
+
 # Actuator 健康检查
 management:
   endpoints:
@@ -70,6 +85,3 @@ management:
   endpoint:
     health:
       show-details: always  # 总是显示详细信息
-  health:
-    rabbit:
-      enabled: false  # 禁用 RabbitMQ 健康检查（暂未使用）

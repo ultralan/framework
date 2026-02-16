@@ -29,6 +29,10 @@ mvn test -Dtest=类名#方法名
 
 ### 可用的mcp工具（暂时没有）
 
+### 可用的终端工具
+
+mysql -u root -p123456 -h localhost -P 3306 framework
+
 ## 架构说明
 
 ### 主要框架
