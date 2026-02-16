@@ -5,13 +5,13 @@ You need to update it when executing the /init command.
 
 ## 宪法
 
-应该称呼我为“老大”
+应该称呼我为“AI全栈工程师”
 
 ## 项目概述
 
 Spring Boot 3 后端项目，基包 `com.framework`，Maven 构建，JDK 17。
 
-## 开发命令
+## 开发命令（由于maven环境问题，你不必帮我运行下面命令）
 
 ```bash
 # 编译（在 backend/ 目录下执行）
@@ -32,7 +32,7 @@ mvn test -Dtest=类名#方法名
 ## 架构说明
 
 ### 主要框架
-Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + Sa-Token + Knife4j + Hutool + Lombok + Maven + Jakarta Validation + Swagger + RabbitMQ + Slf4j
+Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + Sa-Token + Knife4j + Hutool + Lombok + Maven + Jakarta Validation + Swagger + RabbitMQ + Slf4j + OpenAI Java SDK
 
 ### 项目目录（该文本只允许扩展而非删除或修改）
 ├── api/                                # 项目运行后生成的swagger文档
@@ -49,7 +49,11 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 │   │   │   ├── result/ResultCode.java  # 状态码枚举
 │   │   │   ├── llm/                    # LLM 服务抽象层（策略模式）
 │   │   │   │   ├── LlmService.java     # 策略接口
-│   │   │   │   ├── LlmConfig.java      # 策略工厂（优先DB，fallback YAML）
+│   │   │   │   ├── LlmConfig.java      # 策略工厂（优先DB，fallback YAML）+ allLlmServices 全量列表
+│   │   │   │   └── ...
+│   │   │   ├── notify/                 # 通知服务抽象层（策略模式）
+│   │   │   │   ├── NotifyService.java  # 策略接口
+│   │   │   │   ├── NotifyConfig.java   # 策略工厂
 │   │   │   │   └── ...
 │   │   │   ├── oss/                    # OSS 服务抽象层（策略模式）
 │   │   │   │   ├── OssService.java     # 策略接口
@@ -63,6 +67,8 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 │   │       ├── auth/                   # 认证模块
 │   │       │   ├── controller/AuthController.java  # 登录/注册/登出/用户信息
 │   │       │   └── ...
+│   │       ├── task/                   # 定时任务模块
+│   │       │   └── LlmBalanceTask.java # 定时推送所有 LLM 供应商余额到通知渠道
 │   │       └── system/                 # 系统模块（RBAC 完整 CRUD）
 │   │           ├── controller/         # SysUserController / SysRoleController / SysPermissionController
 │   │           └── ...

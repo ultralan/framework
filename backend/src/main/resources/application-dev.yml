@@ -30,3 +30,9 @@ spring:
     username: guest
     password: guest
     virtual-host: /
+
+# 通知渠道
+notify:
+  provider: feishu
+  feishu:
+    webhook-url: https://open.feishu.cn/open-apis/bot/v2/hook/c5678c43-f33f-47f1-ad5e-f4009bd7b50c

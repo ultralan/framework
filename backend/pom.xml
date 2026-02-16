@@ -100,6 +100,13 @@
             <version>${hutool.version}</version>
         </dependency>
 
+        <!-- OpenAI Java SDK（用于接入 DeepSeek 等 OpenAI 兼容 API） -->
+        <dependency>
+            <groupId>com.openai</groupId>
+            <artifactId>openai-java</artifactId>
+            <version>4.13.0</version>
+        </dependency>
+
         <!-- AWS S3 -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>

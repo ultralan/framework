@@ -35,6 +35,13 @@ sa-token:
   token-style: uuid
   is-log: false
 
+# SpringDoc — Swagger UI 直接展示全量接口，不按分组切换
+springdoc:
+  swagger-ui:
+    urls:
+      - name: All APIs
+        url: /v3/api-docs
+
 # Knife4j
 knife4j:
   enable: true

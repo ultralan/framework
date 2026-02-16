@@ -19,6 +19,7 @@ public class SaInterceptorConfig implements WebMvcConfigurer {
                         "/auth/register",
                         // Knife4j / Swagger 文档
                         "/doc.html",
+                        "/swagger-ui/**",
                         "/webjars/**",
                         "/v3/api-docs/**",
                         "/swagger-resources/**",

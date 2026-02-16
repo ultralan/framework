@@ -10,6 +10,8 @@ import com.framework.common.llm.LlmService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /**
@@ -52,5 +54,54 @@ public class VolcanoLlmService implements LlmService {
             log.error("火山 LLM 调用失败", e);
             return null;
         }
+    }
+
+    @Override
+    public String getProviderName() {
+        return "火山引擎（豆包）";
+    }
+
+    @Override
+    public String getBalance() {
+        // 通过一次轻量调用验证 API 可用性并获取 usage 信息
+        JSONObject body = new JSONObject();
+        body.set("model", config.getModel());
+        body.set("max_tokens", 1);
+        body.set("messages", JSONUtil.createArray()
+                .put(new JSONObject().set("role", "user").set("content", "hi")));
+
+        String time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        StringBuilder sb = new StringBuilder();
+        sb.append("**供应商:** 火山引擎（豆包）\n");
+        sb.append("**模型:** ").append(config.getModel()).append("\n");
+        sb.append("**查询时间:** ").append(time).append("\n");
+
+        try {
+            String baseUrl = config.getApiUrl().replace("/chat/completions", "");
+            String response = HttpRequest.post(baseUrl + "/chat/completions")
+                    .header("Authorization", "Bearer " + config.getApiKey())
+                    .header("Content-Type", "application/json")
+                    .body(body.toString())
+                    .timeout(15000)
+                    .execute()
+                    .body();
+
+            JSONObject json = JSONUtil.parseObj(response);
+            JSONObject usage = json.getJSONObject("usage");
+            if (usage != null) {
+                sb.append("**状态:** ✅ API 可用\n");
+                sb.append("**本次探测 Token:** prompt=")
+                        .append(usage.getInt("prompt_tokens", 0))
+                        .append(", completion=")
+                        .append(usage.getInt("completion_tokens", 0));
+            } else if (json.containsKey("error")) {
+                sb.append("**状态:** ❌ ").append(json.getByPath("error.message", String.class));
+            } else {
+                sb.append("**状态:** ⚠️ 响应异常\n").append(response);
+            }
+        } catch (Exception e) {
+            sb.append("**状态:** ❌ 连接失败: ").append(e.getMessage());
+        }
+        return sb.toString();
     }
 }
