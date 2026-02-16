@@ -1,12 +1,12 @@
-package com.framework.common.ai.impl;
+package com.framework.common.llm.impl;
 
 import cn.hutool.http.HttpRequest;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.framework.common.ai.AiMessage;
-import com.framework.common.ai.AiProperties;
-import com.framework.common.ai.AiService;
+import com.framework.common.llm.LlmMessage;
+import com.framework.common.llm.LlmProperties;
+import com.framework.common.llm.LlmService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -17,22 +17,22 @@ import java.util.List;
  */
 @Slf4j
 @RequiredArgsConstructor
-public class VolcanoAiService implements AiService {
+public class VolcanoLlmService implements LlmService {
 
-    private final AiProperties.Volcano config;
+    private final LlmProperties.Volcano config;
 
     @Override
     public String chat(String systemPrompt, String userMessage) {
-        return chat(List.of(AiMessage.system(systemPrompt), AiMessage.user(userMessage)));
+        return chat(List.of(LlmMessage.system(systemPrompt), LlmMessage.user(userMessage)));
     }
 
     @Override
-    public String chat(List<AiMessage> messages) {
+    public String chat(List<LlmMessage> messages) {
         JSONObject body = new JSONObject();
         body.set("model", config.getModel());
 
         JSONArray msgArray = new JSONArray();
-        for (AiMessage msg : messages) {
+        for (LlmMessage msg : messages) {
             msgArray.add(new JSONObject().set("role", msg.getRole()).set("content", msg.getContent()));
         }
         body.set("messages", msgArray);
@@ -49,7 +49,7 @@ public class VolcanoAiService implements AiService {
             JSONObject json = JSONUtil.parseObj(response);
             return json.getByPath("choices[0].message.content", String.class);
         } catch (Exception e) {
-            log.error("火山 AI 调用失败", e);
+            log.error("火山 LLM 调用失败", e);
             return null;
         }
     }

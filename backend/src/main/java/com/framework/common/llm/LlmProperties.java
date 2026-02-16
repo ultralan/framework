@@ -1,4 +1,4 @@
-package com.framework.common.ai;
+package com.framework.common.llm;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -6,8 +6,8 @@ import org.springframework.stereotype.Component;
 
 @Data
 @Component
-@ConfigurationProperties(prefix = "ai")
-public class AiProperties {
+@ConfigurationProperties(prefix = "llm")
+public class LlmProperties {
 
     /** 当前激活的供应商: volcano / openai / ... */
     private String provider = "volcano";

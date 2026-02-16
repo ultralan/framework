@@ -2,7 +2,7 @@ package com.framework.common.exception;
 
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.exception.NotPermissionException;
-import com.framework.common.ai.AiExceptionAnalyzer;
+import com.framework.common.llm.LlmExceptionAnalyzer;
 import com.framework.common.result.R;
 import com.framework.common.result.ResultCode;
 import jakarta.validation.ConstraintViolationException;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RequiredArgsConstructor
 public class GlobalExceptionHandler {
 
-    private final AiExceptionAnalyzer aiExceptionAnalyzer;
+    private final LlmExceptionAnalyzer llmExceptionAnalyzer;
 
     @ExceptionHandler(BizException.class)
     public R<Void> handleBizException(BizException e) {
@@ -62,7 +62,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public R<Void> handleException(Exception e) {
         log.error("未知异常", e);
-        aiExceptionAnalyzer.analyze(e);
+        llmExceptionAnalyzer.analyze(e);
         return R.fail(ResultCode.INTERNAL_ERROR);
     }
 }

@@ -24,6 +24,7 @@
         <knife4j.version>4.4.0</knife4j.version>
         <druid.version>1.2.21</druid.version>
         <hutool.version>5.8.26</hutool.version>
+        <aws-s3.version>2.25.27</aws-s3.version>
     </properties>
 
     <dependencies>
@@ -97,6 +98,13 @@
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
             <version>${hutool.version}</version>
+        </dependency>
+
+        <!-- AWS S3 -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>${aws-s3.version}</version>
         </dependency>
 
         <!-- Lombok -->
