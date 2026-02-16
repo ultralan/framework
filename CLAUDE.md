@@ -27,17 +27,17 @@ mvn spring-boot:run
 mvn test -Dtest=类名#方法名
 ```
 
-### 可用的mcp工具
+### 可用的mcp工具（暂时没有）
 
 ## 架构说明
 
 ### 主要框架
-Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + Sa-Token + Knife4j + Hutool + Lombok + Maven + Jakarta Validation + Swagger + RabbitMQ + Slf4j + OpenAI Java SDK
+Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + Sa-Token + Knife4j + Hutool + Lombok + Maven + Jakarta Validation + Swagger + RabbitMQ + Slf4j + OpenAI Java SDK + Actuator
 
 ### 项目目录（该文本只允许扩展而非删除或修改）
 ├── api/                                # 项目运行后生成的swagger文档
 │   ├── default_OpenAPI.json            # 全量文档
-│   ├── system-role_OpenAPI.json             # system模块下role相关接口文档
+│   ├── system-role_OpenAPI.json        # system模块下role相关接口文档
 │   └── ...
 ├── backend/                            # 后端（项目主体）
 │   ├── src/main/java/com/framework/
@@ -47,18 +47,10 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 │   │   │   ├── base/PageQuery.java     # 分页查询基类（pageNum / pageSize）
 │   │   │   ├── result/R.java           # 统一响应 R.ok() / R.fail()
 │   │   │   ├── result/ResultCode.java  # 状态码枚举
-│   │   │   ├── llm/                    # LLM 服务抽象层（策略模式）
-│   │   │   │   ├── LlmService.java     # 策略接口
-│   │   │   │   ├── LlmConfig.java      # 策略工厂（优先DB，fallback YAML）+ allLlmServices 全量列表
-│   │   │   │   └── ...
-│   │   │   ├── notify/                 # 通知服务抽象层（策略模式）
-│   │   │   │   ├── NotifyService.java  # 策略接口
-│   │   │   │   ├── NotifyConfig.java   # 策略工厂
-│   │   │   │   └── ...
-│   │   │   ├── oss/                    # OSS 服务抽象层（策略模式）
-│   │   │   │   ├── OssService.java     # 策略接口
-│   │   │   │   ├── OssConfig.java      # 策略工厂（优先DB，fallback YAML）
-│   │   │   │   └── ...
+│   │   │   ├── llm/LlmService.java     # LLM服务接口
+│   │   │   ├── notify/NotifyService.java # 通知服务接口
+│   │   │   ├── cache/CacheService.java # 缓存服务接口
+│   │   │   ├── oss/OssService.java     # OSS服务接口
 │   │   │   ├── exception/              # BizException + GlobalExceptionHandler
 │   │   │   └── config/                 # MybatisPlus / Redis / Cors / AutoFill / SaToken 配置
 │   │   │       ├── SaTokenConfig.java  # StpInterface 实现（加载角色/权限）
@@ -77,7 +69,7 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 │       └── application-dev.yml         # 开发环境配置
 ├── docs/                 # 文档（开发过程中产生的计划文档）
 ├── frontend/             # 前端（非必要时可忽略）
-├── logs/                 # 日志（统一用.log文件输出而非终端）
+├── logs/dev/             # 开发日志（统一用.log文件输出而非终端）
 ├── scripts/              # 脚本（开发过程中用于执行一次性任务）
 ├── ...
 └── CLAUDE.md             # 项目宪法（本文档）
@@ -89,7 +81,8 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 - Controller 返回值统一使用 `R<T>` 包装
 - 业务异常抛出 `BizException`，由 `GlobalExceptionHandler` 统一处理
 - Mapper 接口继承 `MPJBaseMapper<T>`，联表查询必须使用 MPJ（MyBatis-Plus Join）的 `MPJLambdaWrapper`，禁止手写 XML 关联或原生 SQL 拼接
-- 认证鉴权使用 Sa-Token，token 通过 Redis 持久化
+- 认证鉴权使用 Sa-Token
+- 缓存使用 `CacheService` 策略接口，通过 `framework.cache.type` 配置切换：redis/caffeine/composite
 
 ## 注意事项
 

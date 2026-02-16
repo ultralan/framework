@@ -26,10 +26,8 @@ public class OssConfig {
         String provider;
         if (dbConfig != null) {
             provider = dbConfig.getProvider();
-            log.info("OSS 配置来源: 数据库 (provider={})", provider);
         } else {
             provider = properties.getProvider();
-            log.info("OSS 配置来源: YAML (provider={})", provider);
         }
 
         return switch (provider) {

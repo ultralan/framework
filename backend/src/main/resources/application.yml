@@ -47,3 +47,29 @@ knife4j:
   enable: true
   setting:
     language: zh_cn
+
+# 缓存配置
+framework:
+  cache:
+    type: caffeine             # redis / caffeine / composite
+    default-expire-seconds: 3600
+    key-prefix: "framework:"
+    caffeine:
+      maximum-size: 10000
+      expire-after-write: 10m
+    composite:
+      l1-expire-seconds: 60
+      l2-expire-seconds: 3600
+
+# Actuator 健康检查
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics  # 暴露的端点
+  endpoint:
+    health:
+      show-details: always  # 总是显示详细信息
+  health:
+    rabbit:
+      enabled: false  # 禁用 RabbitMQ 健康检查（暂未使用）

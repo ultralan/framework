@@ -19,7 +19,6 @@ public class NotifyConfig {
     @Bean
     public NotifyService notifyService() {
         String provider = properties.getProvider();
-        log.info("通知渠道: {}", provider);
 
         return switch (provider) {
             case "feishu" -> {

@@ -1,76 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <property name="LOG_HOME" value="logs"/>
     <property name="APP_NAME" value="framework-backend"/>
     <property name="FILE_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"/>
 
-    <!-- ========== 控制台 ========== -->
+    <!-- ========== 控制台（通用） ========== -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <pattern>%d{HH:mm:ss} %-5level [%thread] %logger{30} - %msg%n</pattern>
         </encoder>
     </appender>
 
-    <!-- ========== 全量日志（DEBUG+） ========== -->
-    <appender name="ALL" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_HOME}/${APP_NAME}.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_HOME}/${APP_NAME}.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <maxHistory>30</maxHistory>
-            <totalSizeCap>500MB</totalSizeCap>
-        </rollingPolicy>
-        <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
-    </appender>
+    <!-- ==================== 开发环境 ==================== -->
+    <springProfile name="dev">
+        <!-- 全量日志 -->
+        <appender name="DEV_ALL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/dev/${APP_NAME}.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/dev/${APP_NAME}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+                <maxFileSize>50MB</maxFileSize>
+                <maxHistory>7</maxHistory>
+                <totalSizeCap>300MB</totalSizeCap>
+            </rollingPolicy>
+            <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
+        </appender>
 
-    <!-- ========== INFO 级别 ========== -->
-    <appender name="INFO_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_HOME}/${APP_NAME}-info.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_HOME}/${APP_NAME}-info.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <maxHistory>30</maxHistory>
-            <totalSizeCap>300MB</totalSizeCap>
-        </rollingPolicy>
-        <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <level>INFO</level>
-            <onMatch>ACCEPT</onMatch>
-            <onMismatch>DENY</onMismatch>
-        </filter>
-        <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
-    </appender>
+        <!-- ERROR 日志 -->
+        <appender name="DEV_ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/dev/${APP_NAME}-error.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/dev/${APP_NAME}-error.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+                <maxFileSize>50MB</maxFileSize>
+                <maxHistory>7</maxHistory>
+                <totalSizeCap>200MB</totalSizeCap>
+            </rollingPolicy>
+            <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+                <level>ERROR</level>
+            </filter>
+            <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
+        </appender>
 
-    <!-- ========== WARN 级别 ========== -->
-    <appender name="WARN_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_HOME}/${APP_NAME}-warn.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_HOME}/${APP_NAME}-warn.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <maxHistory>30</maxHistory>
-            <totalSizeCap>200MB</totalSizeCap>
-        </rollingPolicy>
-        <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <level>WARN</level>
-            <onMatch>ACCEPT</onMatch>
-            <onMismatch>DENY</onMismatch>
-        </filter>
-        <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
-    </appender>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="DEV_ALL"/>
+            <appender-ref ref="DEV_ERROR"/>
+        </root>
+    </springProfile>
 
-    <!-- ========== ERROR 级别 ========== -->
-    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_HOME}/${APP_NAME}-error.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_HOME}/${APP_NAME}-error.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <maxHistory>60</maxHistory>
-            <totalSizeCap>200MB</totalSizeCap>
-        </rollingPolicy>
-        <filter class="ch.qos.logback.classic.filter.LevelFilter">
-            <level>ERROR</level>
-            <onMatch>ACCEPT</onMatch>
-            <onMismatch>DENY</onMismatch>
-        </filter>
-        <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
-    </appender>
+    <!-- ==================== 生产环境 ==================== -->
+    <springProfile name="prod">
+        <!-- 全量日志（按日期+大小滚动） -->
+        <appender name="PROD_ALL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/prod/${APP_NAME}.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/prod/%d{yyyy-MM-dd}/${APP_NAME}.%i.log</fileNamePattern>
+                <maxFileSize>100MB</maxFileSize>
+                <maxHistory>30</maxHistory>
+                <totalSizeCap>2GB</totalSizeCap>
+            </rollingPolicy>
+            <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
+        </appender>
 
-    <!-- ========== 降噪 ========== -->
+        <!-- INFO 日志 -->
+        <appender name="PROD_INFO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/prod/${APP_NAME}-info.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/prod/%d{yyyy-MM-dd}/${APP_NAME}-info.%i.log</fileNamePattern>
+                <maxFileSize>100MB</maxFileSize>
+                <maxHistory>30</maxHistory>
+                <totalSizeCap>1GB</totalSizeCap>
+            </rollingPolicy>
+            <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                <level>INFO</level>
+                <onMatch>ACCEPT</onMatch>
+                <onMismatch>DENY</onMismatch>
+            </filter>
+            <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
+        </appender>
+
+        <!-- WARN 日志 -->
+        <appender name="PROD_WARN" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/prod/${APP_NAME}-warn.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/prod/%d{yyyy-MM-dd}/${APP_NAME}-warn.%i.log</fileNamePattern>
+                <maxFileSize>100MB</maxFileSize>
+                <maxHistory>30</maxHistory>
+                <totalSizeCap>500MB</totalSizeCap>
+            </rollingPolicy>
+            <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                <level>WARN</level>
+                <onMatch>ACCEPT</onMatch>
+                <onMismatch>DENY</onMismatch>
+            </filter>
+            <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
+        </appender>
+
+        <!-- ERROR 日志 -->
+        <appender name="PROD_ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/prod/${APP_NAME}-error.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>logs/prod/%d{yyyy-MM-dd}/${APP_NAME}-error.%i.log</fileNamePattern>
+                <maxFileSize>100MB</maxFileSize>
+                <maxHistory>60</maxHistory>
+                <totalSizeCap>500MB</totalSizeCap>
+            </rollingPolicy>
+            <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+                <level>ERROR</level>
+            </filter>
+            <encoder><pattern>${FILE_PATTERN}</pattern></encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="PROD_ALL"/>
+            <appender-ref ref="PROD_INFO"/>
+            <appender-ref ref="PROD_WARN"/>
+            <appender-ref ref="PROD_ERROR"/>
+        </root>
+    </springProfile>
+
+    <!-- ========== 降噪（通用） ========== -->
     <logger name="org.springframework"              level="WARN"/>
     <logger name="org.springframework.boot.web"     level="WARN"/>
     <logger name="org.apache.catalina"              level="WARN"/>
@@ -89,12 +137,4 @@
 
     <!-- 业务代码 DEBUG -->
     <logger name="com.framework" level="DEBUG"/>
-
-    <root level="INFO">
-        <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="ALL"/>
-        <appender-ref ref="INFO_FILE"/>
-        <appender-ref ref="WARN_FILE"/>
-        <appender-ref ref="ERROR_FILE"/>
-    </root>
 </configuration>

@@ -37,10 +37,8 @@ public class LlmConfig {
         String provider;
         if (dbConfig != null) {
             provider = dbConfig.getProvider();
-            log.info("LLM 配置来源: 数据库 (provider={})", provider);
         } else {
             provider = properties.getProvider();
-            log.info("LLM 配置来源: YAML (provider={})", provider);
         }
 
         return buildService(provider, dbConfig);
@@ -75,7 +73,6 @@ public class LlmConfig {
             loadedProviders.add("deepseek");
         }
 
-        log.info("已加载 {} 个 LLM 供应商: {}", services.size(), loadedProviders);
         return services;
     }
 
