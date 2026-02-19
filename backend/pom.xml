@@ -27,6 +27,7 @@
         <aws-s3.version>2.25.27</aws-s3.version>
         <caffeine.version>3.1.8</caffeine.version>
         <disruptor.version>4.0.0</disruptor.version>
+        <redisson.version>3.27.2</redisson.version>
     </properties>
 
     <dependencies>
@@ -137,6 +138,13 @@
             <groupId>com.lmax</groupId>
             <artifactId>disruptor</artifactId>
             <version>${disruptor.version}</version>
+        </dependency>
+
+        <!-- Redisson 分布式锁 -->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson-spring-boot-starter</artifactId>
+            <version>${redisson.version}</version>
         </dependency>
 
         <!-- Lombok -->

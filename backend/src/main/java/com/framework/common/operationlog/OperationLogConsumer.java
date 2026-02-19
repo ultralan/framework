@@ -48,7 +48,6 @@ public class OperationLogConsumer implements CommandLineRunner {
         Thread consumerThread = new Thread(this::batchConsume, "operation-log-consumer");
         consumerThread.setDaemon(true);
         consumerThread.start();
-        log.info("操作日志消费者已启动");
     }
 
     /**

@@ -9,6 +9,41 @@
     "description" : "Generated server url"
   } ],
   "paths" : {
+    "/user/avatar" : {
+      "put" : {
+        "tags" : [ "个人中心" ],
+        "summary" : "修改当前用户头像",
+        "operationId" : "updateAvatar",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "required" : [ "file" ],
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/system/user/{id}" : {
       "get" : {
         "tags" : [ "用户管理" ],
@@ -554,6 +589,99 @@
         }
       }
     },
+    "/system/online/unban/{userId}" : {
+      "post" : {
+        "tags" : [ "在线用户管理" ],
+        "summary" : "解封用户",
+        "operationId" : "unban",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/online/kickout/{userId}" : {
+      "post" : {
+        "tags" : [ "在线用户管理" ],
+        "summary" : "踢人下线",
+        "operationId" : "kickout",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/online/ban/{userId}" : {
+      "post" : {
+        "tags" : [ "在线用户管理" ],
+        "summary" : "封禁用户",
+        "operationId" : "ban",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "seconds",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64",
+            "default" : 86400
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/system/llm-config" : {
       "post" : {
         "tags" : [ "LLM 配置管理" ],
@@ -612,6 +740,35 @@
         }
       }
     },
+    "/auth/refresh" : {
+      "post" : {
+        "tags" : [ "认证管理" ],
+        "summary" : "刷新令牌",
+        "operationId" : "refresh",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RefreshTokenDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RLoginVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/logout" : {
       "post" : {
         "tags" : [ "认证管理" ],
@@ -653,6 +810,25 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/RLoginVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/info" : {
+      "get" : {
+        "tags" : [ "个人中心" ],
+        "summary" : "获取当前用户信息",
+        "operationId" : "info",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RUserInfoVO"
                 }
               }
             }
@@ -771,11 +947,30 @@
         }
       }
     },
+    "/system/online/list" : {
+      "get" : {
+        "tags" : [ "在线用户管理" ],
+        "summary" : "在线用户列表",
+        "operationId" : "list_3",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RListOnlineUserVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/system/llm-config/list" : {
       "get" : {
         "tags" : [ "LLM 配置管理" ],
         "summary" : "配置列表",
-        "operationId" : "list_3",
+        "operationId" : "list_4",
         "responses" : {
           "200" : {
             "description" : "OK",
@@ -789,29 +984,25 @@
           }
         }
       }
-    },
-    "/auth/info" : {
-      "get" : {
-        "tags" : [ "认证管理" ],
-        "summary" : "获取当前用户信息",
-        "operationId" : "info",
-        "responses" : {
-          "200" : {
-            "description" : "OK",
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/RUserInfoVO"
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components" : {
     "schemas" : {
+      "RString" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "string"
+          }
+        }
+      },
       "SysUserUpdateDTO" : {
         "type" : "object",
         "properties" : {
@@ -942,16 +1133,11 @@
           }
         }
       },
-      "LoginDTO" : {
-        "required" : [ "password", "username" ],
+      "RefreshTokenDTO" : {
+        "required" : [ "refreshToken" ],
         "type" : "object",
         "properties" : {
-          "username" : {
-            "type" : "string"
-          },
-          "password" : {
-            "maxLength" : 32,
-            "minLength" : 6,
+          "refreshToken" : {
             "type" : "string"
           }
         }
@@ -959,7 +1145,10 @@
       "LoginVO" : {
         "type" : "object",
         "properties" : {
-          "token" : {
+          "accessToken" : {
+            "type" : "string"
+          },
+          "refreshToken" : {
             "type" : "string"
           },
           "userId" : {
@@ -989,6 +1178,65 @@
           }
         }
       },
+      "LoginDTO" : {
+        "required" : [ "password", "username" ],
+        "type" : "object",
+        "properties" : {
+          "username" : {
+            "type" : "string"
+          },
+          "password" : {
+            "maxLength" : 32,
+            "minLength" : 6,
+            "type" : "string"
+          }
+        }
+      },
+      "RUserInfoVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/UserInfoVO"
+          }
+        }
+      },
+      "UserInfoVO" : {
+        "type" : "object",
+        "properties" : {
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "avatar" : {
+            "type" : "string"
+          },
+          "roles" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "permissions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
       "RSysUserVO" : {
         "type" : "object",
         "properties" : {
@@ -1015,6 +1263,9 @@
             "type" : "string"
           },
           "nickname" : {
+            "type" : "string"
+          },
+          "avatar" : {
             "type" : "string"
           },
           "status" : {
@@ -1366,6 +1617,42 @@
           }
         }
       },
+      "OnlineUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "tokenValue" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RListOnlineUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OnlineUserVO"
+            }
+          }
+        }
+      },
       "LlmConfigVO" : {
         "type" : "object",
         "properties" : {
@@ -1412,48 +1699,6 @@
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/LlmConfigVO"
-            }
-          }
-        }
-      },
-      "RUserInfoVO" : {
-        "type" : "object",
-        "properties" : {
-          "code" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "msg" : {
-            "type" : "string"
-          },
-          "data" : {
-            "$ref" : "#/components/schemas/UserInfoVO"
-          }
-        }
-      },
-      "UserInfoVO" : {
-        "type" : "object",
-        "properties" : {
-          "userId" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "username" : {
-            "type" : "string"
-          },
-          "nickname" : {
-            "type" : "string"
-          },
-          "roles" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "permissions" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
             }
           }
         }

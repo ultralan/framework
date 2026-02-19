@@ -1,10 +1,13 @@
 package com.framework.common.exception;
 
+import cn.dev33.satoken.exception.DisableServiceException;
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.exception.NotPermissionException;
 import com.framework.common.llm.LlmExceptionAnalyzer;
+import com.framework.common.notify.NotifyService;
 import com.framework.common.result.R;
 import com.framework.common.result.ResultCode;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +22,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     private final LlmExceptionAnalyzer llmExceptionAnalyzer;
+    private final NotifyService notifyService;
+    private final ErrorContentFormatter errorContentFormatter;
 
     @ExceptionHandler(BizException.class)
     public R<Void> handleBizException(BizException e) {
@@ -34,6 +39,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotPermissionException.class)
     public R<Void> handleNotPermissionException(NotPermissionException e) {
         return R.fail(ResultCode.FORBIDDEN);
+    }
+
+    @ExceptionHandler(DisableServiceException.class)
+    public R<Void> handleDisableServiceException(DisableServiceException e) {
+        return R.fail(ResultCode.FORBIDDEN.getCode(), "账号已被封禁");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -60,9 +70,18 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public R<Void> handleException(Exception e) {
+    public R<Void> handleException(Exception e, HttpServletRequest request) {
         log.error("未知异常", e);
-        llmExceptionAnalyzer.analyze(e);
+
+        // AI 分析 + 故障通知
+        String aiAnalysis = llmExceptionAnalyzer.analyze(e);
+        if (aiAnalysis != null) {
+            log.error("AI 分析:\n{}", aiAnalysis);
+        }
+
+        ErrorEvent event = ErrorEvent.of(e, request, aiAnalysis);
+        notifyService.send(event.title(), errorContentFormatter.format(event), event.dedupKey(), 300);
+
         return R.fail(ResultCode.INTERNAL_ERROR);
     }
 }

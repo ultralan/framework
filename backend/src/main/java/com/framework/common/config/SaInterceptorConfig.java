@@ -17,6 +17,7 @@ public class SaInterceptorConfig implements WebMvcConfigurer {
                         // 认证接口
                         "/auth/login",
                         "/auth/register",
+                        "/auth/refresh",
                         // Knife4j / Swagger 文档
                         "/doc.html",
                         "/swagger-ui/**",

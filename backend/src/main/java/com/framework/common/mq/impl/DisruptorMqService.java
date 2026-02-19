@@ -80,7 +80,6 @@ public class DisruptorMqService implements MqService {
 
         // 创建新的 Disruptor
         getOrCreateDisruptor(topic);
-        log.info("已订阅主题 [{}]", topic);
     }
 
     @Override
@@ -122,8 +121,6 @@ public class DisruptorMqService implements MqService {
             return;
         }
 
-        log.info("正在关闭 Disruptor 消息队列...");
-
         // 关闭延迟调度器
         delayExecutor.shutdown();
         try {
@@ -146,7 +143,6 @@ public class DisruptorMqService implements MqService {
         topicDisruptors.clear();
         subscribers.clear();
 
-        log.info("Disruptor 消息队列已关闭");
     }
 
     /**
@@ -196,8 +192,7 @@ public class DisruptorMqService implements MqService {
                 config.getBufferSize(),
                 threadFactory,
                 producerType,
-                waitStrategy
-        );
+                waitStrategy);
 
         // 异常处理器
         ExceptionHandler<MessageEvent> exceptionHandler = new ExceptionHandler<>() {
@@ -232,9 +227,6 @@ public class DisruptorMqService implements MqService {
 
         disruptor.handleEventsWith(eventHandler);
         disruptor.start();
-
-        log.info("Disruptor 已创建 [topic={}, bufferSize={}, producerType={}, waitStrategy={}]",
-                topic, config.getBufferSize(), config.getProducerType(), config.getWaitStrategy());
 
         return new TopicDisruptor(disruptor, config.getBufferSize());
     }

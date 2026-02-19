@@ -5,11 +5,12 @@ package com.framework.common.notify;
  */
 public interface NotifyService {
 
-    /**
-     * 发送通知
-     *
-     * @param title   标题
-     * @param content 内容（支持各渠道的富文本格式，如飞书 Markdown）
-     */
     void send(String title, String content);
+
+    /**
+     * 幂等发送，相同 dedupKey 在窗口期内只发一次
+     */
+    default void send(String title, String content, String dedupKey, int dedupWindowSeconds) {
+        send(title, content);
+    }
 }

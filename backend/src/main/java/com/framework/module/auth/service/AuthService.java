@@ -1,9 +1,9 @@
 package com.framework.module.auth.service;
 
 import com.framework.module.auth.dto.LoginDTO;
+import com.framework.module.auth.dto.RefreshTokenDTO;
 import com.framework.module.auth.dto.RegisterDTO;
 import com.framework.module.auth.vo.LoginVO;
-import com.framework.module.auth.vo.UserInfoVO;
 
 public interface AuthService {
 
@@ -13,5 +13,5 @@ public interface AuthService {
 
     void logout();
 
-    UserInfoVO getUserInfo();
+    LoginVO refresh(RefreshTokenDTO dto);
 }

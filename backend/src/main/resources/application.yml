@@ -29,8 +29,8 @@ mybatis-plus:
 # Sa-Token
 sa-token:
   token-name: Authorization
-  timeout: 86400
-  active-timeout: 1800
+  timeout: 1800
+  active-timeout: -1
   is-concurrent: true
   token-style: uuid
   is-log: false
@@ -61,6 +61,20 @@ framework:
       l1-expire-seconds: 60
       l2-expire-seconds: 3600
 
+  auth:
+    refresh-token-expire: 604800   # refreshToken 过期时间（秒），7天
+
+  # Redisson 分布式锁配置
+  redisson:
+    mode: single               # single / cluster / sentinel
+    address: redis://localhost:6379
+    password:
+    database: 0
+    connection-minimum-idle-size: 10
+    connection-pool-size: 64
+    timeout: 3000
+    lock-watchdog-timeout: 30000  # 看门狗超时时间（毫秒）
+
   # 消息队列配置
   mq:
     type: disruptor            # disruptor / rabbitmq
@@ -85,3 +99,13 @@ management:
   endpoint:
     health:
       show-details: always  # 总是显示详细信息
+
+# OpenAPI JSON 导出目录（相对于工作目录）
+openapi:
+  export-dir: api
+
+# 通知渠道
+notify:
+  provider: feishu
+  feishu:
+    webhook-url: https://open.feishu.cn/open-apis/bot/v2/hook/c5678c43-f33f-47f1-ad5e-f4009bd7b50c

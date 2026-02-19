@@ -1,4 +1,4 @@
-package com.framework.module.auth.vo;
+package com.framework.module.user.vo;
 
 import lombok.Data;
 
@@ -12,6 +12,8 @@ public class UserInfoVO {
     private String username;
 
     private String nickname;
+
+    private String avatar;
 
     private List<String> roles;
 

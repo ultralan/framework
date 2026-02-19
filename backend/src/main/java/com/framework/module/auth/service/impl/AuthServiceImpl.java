@@ -1,32 +1,40 @@
 package com.framework.module.auth.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.framework.common.cache.CacheService;
 import com.framework.common.exception.BizException;
 import com.framework.module.auth.dto.LoginDTO;
+import com.framework.module.auth.dto.RefreshTokenDTO;
 import com.framework.module.auth.dto.RegisterDTO;
 import com.framework.module.auth.service.AuthService;
 import com.framework.module.auth.vo.LoginVO;
-import com.framework.module.auth.vo.UserInfoVO;
-import com.framework.module.system.entity.*;
+import com.framework.module.system.entity.SysRole;
+import com.framework.module.system.entity.SysUser;
+import com.framework.module.system.entity.SysUserRole;
 import com.framework.module.system.mapper.SysRoleMapper;
 import com.framework.module.system.mapper.SysUserMapper;
 import com.framework.module.system.mapper.SysUserRoleMapper;
-import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
+    private static final String REFRESH_KEY_PREFIX = "auth:refresh:";
+
     private final SysUserMapper userMapper;
     private final SysRoleMapper roleMapper;
     private final SysUserRoleMapper userRoleMapper;
+    private final CacheService cacheService;
+
+    @Value("${framework.auth.refresh-token-expire:604800}")
+    private long refreshTokenExpire;
 
     @Override
     public LoginVO login(LoginDTO dto) {
@@ -38,15 +46,12 @@ public class AuthServiceImpl implements AuthService {
         if (user.getStatus() != 1) {
             throw new BizException("账号已被禁用");
         }
+        if (StpUtil.isDisable(user.getId())) {
+            throw new BizException("账号已被封禁");
+        }
 
         StpUtil.login(user.getId());
-
-        LoginVO vo = new LoginVO();
-        vo.setToken(StpUtil.getTokenValue());
-        vo.setUserId(user.getId());
-        vo.setUsername(user.getUsername());
-        vo.setNickname(user.getNickname());
-        return vo;
+        return buildLoginVO(user);
     }
 
     @Override
@@ -79,44 +84,41 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    public LoginVO refresh(RefreshTokenDTO dto) {
+        String key = REFRESH_KEY_PREFIX + dto.getRefreshToken();
+        Long userId = cacheService.get(key, Long.class);
+        if (userId == null) {
+            throw new BizException("refreshToken无效或已过期");
+        }
+        cacheService.delete(key);
+
+        if (StpUtil.isDisable(userId)) {
+            throw new BizException("账号已被封禁");
+        }
+        SysUser user = userMapper.selectById(userId);
+        if (user == null || user.getStatus() != 1) {
+            throw new BizException("账号不存在或已被禁用");
+        }
+
+        StpUtil.login(userId);
+        return buildLoginVO(user);
+    }
+
+    @Override
     public void logout() {
         StpUtil.logout();
     }
 
-    @Override
-    public UserInfoVO getUserInfo() {
-        long userId = StpUtil.getLoginIdAsLong();
-        SysUser user = userMapper.selectById(userId);
-        if (user == null) {
-            throw new BizException("用户不存在");
-        }
+    private LoginVO buildLoginVO(SysUser user) {
+        String refreshToken = IdUtil.simpleUUID();
+        cacheService.set(REFRESH_KEY_PREFIX + refreshToken, user.getId(), refreshTokenExpire);
 
-        // 联表查角色: sys_user → sys_user_role → sys_role
-        List<String> roleKeys = userMapper.selectJoinList(SysRole.class,
-                new MPJLambdaWrapper<SysUser>()
-                        .select(SysRole::getRoleKey)
-                        .leftJoin(SysUserRole.class, SysUserRole::getUserId, SysUser::getId)
-                        .leftJoin(SysRole.class, SysRole::getId, SysUserRole::getRoleId)
-                        .eq(SysUser::getId, userId)
-        ).stream().map(SysRole::getRoleKey).toList();
-
-        // 联表查权限: sys_user → sys_user_role → sys_role_permission → sys_permission
-        List<String> permKeys = userMapper.selectJoinList(SysPermission.class,
-                new MPJLambdaWrapper<SysUser>()
-                        .distinct()
-                        .select(SysPermission::getPermKey)
-                        .leftJoin(SysUserRole.class, SysUserRole::getUserId, SysUser::getId)
-                        .leftJoin(SysRolePermission.class, SysRolePermission::getRoleId, SysUserRole::getRoleId)
-                        .leftJoin(SysPermission.class, SysPermission::getId, SysRolePermission::getPermissionId)
-                        .eq(SysUser::getId, userId)
-        ).stream().map(SysPermission::getPermKey).toList();
-
-        UserInfoVO vo = new UserInfoVO();
-        vo.setUserId(userId);
+        LoginVO vo = new LoginVO();
+        vo.setAccessToken(StpUtil.getTokenValue());
+        vo.setRefreshToken(refreshToken);
+        vo.setUserId(user.getId());
         vo.setUsername(user.getUsername());
         vo.setNickname(user.getNickname());
-        vo.setRoles(roleKeys);
-        vo.setPermissions(permKeys);
         return vo;
     }
 }

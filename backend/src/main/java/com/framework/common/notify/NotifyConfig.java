@@ -1,5 +1,8 @@
 package com.framework.common.notify;
 
+import com.framework.common.cache.CacheService;
+import com.framework.common.exception.ErrorContentFormatter;
+import com.framework.common.exception.MarkdownErrorContentFormatter;
 import com.framework.common.notify.impl.FeishuNotifyService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +18,12 @@ import org.springframework.context.annotation.Configuration;
 public class NotifyConfig {
 
     private final NotifyProperties properties;
+    private final CacheService cacheService;
+
+    @Bean
+    public ErrorContentFormatter errorContentFormatter() {
+        return new MarkdownErrorContentFormatter();
+    }
 
     @Bean
     public NotifyService notifyService() {
@@ -27,7 +36,7 @@ public class NotifyConfig {
                     log.warn("飞书 webhookUrl 未配置，通知将不会发送");
                     yield (title, content) -> log.warn("飞书 webhookUrl 未配置，跳过通知: {}", title);
                 }
-                yield new FeishuNotifyService(url);
+                yield new FeishuNotifyService(url, cacheService);
             }
             default -> throw new IllegalArgumentException("不支持的通知渠道: " + provider);
         };

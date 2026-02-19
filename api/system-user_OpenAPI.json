@@ -254,6 +254,9 @@
           "nickname" : {
             "type" : "string"
           },
+          "avatar" : {
+            "type" : "string"
+          },
           "status" : {
             "type" : "integer",
             "format" : "int32"

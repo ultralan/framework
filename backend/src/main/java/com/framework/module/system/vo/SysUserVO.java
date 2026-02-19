@@ -14,6 +14,8 @@ public class SysUserVO {
 
     private String nickname;
 
+    private String avatar;
+
     private Integer status;
 
     private LocalDateTime createTime;

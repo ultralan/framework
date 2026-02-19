@@ -16,6 +16,8 @@ public class SysUser extends BaseEntity {
 
     private String nickname;
 
+    private String avatar;
+
     /** 状态：1-正常 0-禁用 */
     private Integer status;
 }

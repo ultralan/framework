@@ -38,6 +38,35 @@
         }
       }
     },
+    "/auth/refresh" : {
+      "post" : {
+        "tags" : [ "认证管理" ],
+        "summary" : "刷新令牌",
+        "operationId" : "refresh",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RefreshTokenDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RLoginVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/logout" : {
       "post" : {
         "tags" : [ "认证管理" ],
@@ -85,25 +114,6 @@
           }
         }
       }
-    },
-    "/auth/info" : {
-      "get" : {
-        "tags" : [ "认证管理" ],
-        "summary" : "获取当前用户信息",
-        "operationId" : "info",
-        "responses" : {
-          "200" : {
-            "description" : "OK",
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/RUserInfoVO"
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components" : {
@@ -142,16 +152,11 @@
           }
         }
       },
-      "LoginDTO" : {
-        "required" : [ "password", "username" ],
+      "RefreshTokenDTO" : {
+        "required" : [ "refreshToken" ],
         "type" : "object",
         "properties" : {
-          "username" : {
-            "type" : "string"
-          },
-          "password" : {
-            "maxLength" : 32,
-            "minLength" : 6,
+          "refreshToken" : {
             "type" : "string"
           }
         }
@@ -159,7 +164,10 @@
       "LoginVO" : {
         "type" : "object",
         "properties" : {
-          "token" : {
+          "accessToken" : {
+            "type" : "string"
+          },
+          "refreshToken" : {
             "type" : "string"
           },
           "userId" : {
@@ -189,45 +197,17 @@
           }
         }
       },
-      "RUserInfoVO" : {
+      "LoginDTO" : {
+        "required" : [ "password", "username" ],
         "type" : "object",
         "properties" : {
-          "code" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "msg" : {
-            "type" : "string"
-          },
-          "data" : {
-            "$ref" : "#/components/schemas/UserInfoVO"
-          }
-        }
-      },
-      "UserInfoVO" : {
-        "type" : "object",
-        "properties" : {
-          "userId" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
           "username" : {
             "type" : "string"
           },
-          "nickname" : {
+          "password" : {
+            "maxLength" : 32,
+            "minLength" : 6,
             "type" : "string"
-          },
-          "roles" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "permissions" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
           }
         }
       }

@@ -1,0 +1,158 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8888",
+    "description" : "Generated server url"
+  } ],
+  "paths" : {
+    "/user/avatar" : {
+      "put" : {
+        "tags" : [ "个人中心" ],
+        "summary" : "修改当前用户头像",
+        "operationId" : "updateAvatar",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "required" : [ "file" ],
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RString"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/info" : {
+      "get" : {
+        "tags" : [ "个人中心" ],
+        "summary" : "获取当前用户信息",
+        "operationId" : "info",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RUserInfoVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "RString" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RUserInfoVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/UserInfoVO"
+          }
+        }
+      },
+      "UserInfoVO" : {
+        "type" : "object",
+        "properties" : {
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "avatar" : {
+            "type" : "string"
+          },
+          "roles" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "permissions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-openapi" : {
+    "x-setting" : {
+      "customCode" : 200,
+      "language" : "zh-CN",
+      "enableSwaggerModels" : true,
+      "swaggerModelName" : "Swagger Models",
+      "enableReloadCacheParameter" : false,
+      "enableAfterScript" : true,
+      "enableDocumentManage" : true,
+      "enableVersion" : false,
+      "enableRequestCache" : true,
+      "enableFilterMultipartApis" : false,
+      "enableFilterMultipartApiMethodType" : "POST",
+      "enableHost" : false,
+      "enableHostText" : "",
+      "enableDynamicParameter" : false,
+      "enableDebug" : true,
+      "enableFooter" : true,
+      "enableFooterCustom" : false,
+      "enableSearch" : true,
+      "enableOpenApi" : true,
+      "enableHomeCustom" : false,
+      "enableGroup" : true,
+      "enableResponseCode" : true
+    },
+    "x-markdownFiles" : [ ]
+  }
+}

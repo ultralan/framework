@@ -29,7 +29,5 @@ public class OperationLogMqConfig implements CommandLineRunner {
                 log.warn("收到未知类型的操作日志消息: {}", msg.getClass());
             }
         });
-        log.info("已订阅操作日志主题 [{}]", OPERATION_LOG_TOPIC);
     }
 }
-
