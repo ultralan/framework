@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter;
  */
 public class MarkdownErrorContentFormatter implements ErrorContentFormatter {
 
+    public static final String STACK_SEPARATOR = "\n<!-- STACK_TRACE -->\n";
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @Override
@@ -27,7 +28,7 @@ public class MarkdownErrorContentFormatter implements ErrorContentFormatter {
             sb.append("**AI 分析**: \n").append(event.aiAnalysis()).append("\n\n");
         }
 
-        sb.append("**堆栈**: \n```\n").append(event.stackTrace()).append("\n```");
+        sb.append(STACK_SEPARATOR).append(event.stackTrace());
         return sb.toString();
     }
 }

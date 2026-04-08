@@ -40,10 +40,6 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 
 ### 项目目录（该文本只允许扩展而非删除或修改）
 ```
-├── api/                                            # 项目运行后生成的swagger文档
-│   ├── default_OpenAPI.json                        # 全量文档
-│   ├── system-role_OpenAPI.json                    # system模块下role相关接口文档
-│   └── ...         
 ├── backend/                                        # 后端（项目主体）
 │   ├── src/main/java/com/framework/            
 │   │   ├── FrameworkApplication.java               # 启动类
@@ -84,6 +80,7 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 ├── frontend/             # 前端（非必要时可忽略）
 ├── logs/dev/             # 开发日志（统一用.log文件输出而非终端）
 ├── scripts/              # 脚本（开发过程中用于执行一次性任务）
+├── test/                 # 测试（开发阶段忽略）
 ├── ...
 └── CLAUDE.md             # 项目宪法（本文档）
 ```
@@ -92,7 +89,7 @@ Spring Boot 3 + JDK 17 + MySQL 8 + MyBatis-Plus + JoinWrapper + Druid + Redis + 
 - 业务模块放在 `com.framework.module.{模块名}` 下，每个模块包含 controller / service / mapper / entity / dto
 - 实体类继承 `BaseEntity`，自动填充 createTime / updateTime
 - Controller 返回值统一使用 `R<T>` 包装
-- 业务异常抛出 `BizException`，由 `GlobalExceptionHandler` 统一处理
+- 业务异常抛出 `BizException`，由 `GlobalExceptionHandler` 统一处理；抛出时必须使用 `ResultCode` 枚举，禁止硬编码字符串消息（如 `throw new BizException(ResultCode.BAD_REQUEST)`，而非 `throw new BizException("xxx")`）
 - Mapper 接口继承 `MPJBaseMapper<T>`，联表查询必须使用 MPJ（MyBatis-Plus Join）的 `MPJLambdaWrapper`，禁止手写 XML 关联或原生 SQL 拼接
 - 认证鉴权使用 Sa-Token
 - 缓存使用 `CacheService` 策略接口，通过 `framework.cache.type` 配置切换：redis/caffeine/composite

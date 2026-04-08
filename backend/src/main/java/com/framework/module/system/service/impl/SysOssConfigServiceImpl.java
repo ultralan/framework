@@ -2,6 +2,7 @@ package com.framework.module.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.common.oss.OssConfigEntity;
 import com.framework.common.oss.OssConfigMapper;
 import com.framework.module.system.dto.OssConfigDTO;
@@ -49,7 +50,7 @@ public class SysOssConfigServiceImpl implements SysOssConfigService {
     public void update(Long id, OssConfigDTO dto) {
         OssConfigEntity entity = ossConfigMapper.selectById(id);
         if (entity == null) {
-            throw new BizException("配置不存在");
+            throw new BizException(ResultCode.CONFIG_NOT_FOUND);
         }
         entity.setProvider(dto.getProvider());
         entity.setEndpoint(dto.getEndpoint());
@@ -72,7 +73,7 @@ public class SysOssConfigServiceImpl implements SysOssConfigService {
     public void delete(Long id) {
         OssConfigEntity entity = ossConfigMapper.selectById(id);
         if (entity == null) {
-            throw new BizException("配置不存在");
+            throw new BizException(ResultCode.CONFIG_NOT_FOUND);
         }
         ossConfigMapper.deleteById(id);
     }

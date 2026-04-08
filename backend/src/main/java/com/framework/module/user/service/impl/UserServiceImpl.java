@@ -3,6 +3,7 @@ package com.framework.module.user.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.io.FileUtil;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.common.oss.OssService;
 import com.framework.module.system.entity.*;
 import com.framework.module.system.mapper.SysUserMapper;
@@ -28,7 +29,7 @@ public class UserServiceImpl implements UserService {
         long userId = StpUtil.getLoginIdAsLong();
         SysUser user = userMapper.selectById(userId);
         if (user == null) {
-            throw new BizException("用户不存在");
+            throw new BizException(ResultCode.USER_NOT_FOUND);
         }
 
         List<String> roleKeys = userMapper.selectJoinList(SysRole.class,
@@ -72,7 +73,7 @@ public class UserServiceImpl implements UserService {
             userMapper.updateById(user);
             return url;
         } catch (IOException e) {
-            throw new BizException("头像上传失败");
+            throw new BizException(ResultCode.AVATAR_UPLOAD_FAILED);
         }
     }
 }

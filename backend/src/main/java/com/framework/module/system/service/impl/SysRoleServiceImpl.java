@@ -3,6 +3,7 @@ package com.framework.module.system.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.module.system.dto.SysRoleDTO;
 import com.framework.module.system.dto.SysRolePageDTO;
 import com.framework.module.system.entity.SysPermission;
@@ -57,7 +58,7 @@ public class SysRoleServiceImpl implements SysRoleService {
         Long count = roleMapper.selectCount(
                 new LambdaQueryWrapper<SysRole>().eq(SysRole::getRoleKey, dto.getRoleKey()));
         if (count > 0) {
-            throw new BizException("角色标识已存在");
+            throw new BizException(ResultCode.ROLE_CODE_EXISTS);
         }
         SysRole role = new SysRole();
         role.setRoleKey(dto.getRoleKey());
@@ -71,14 +72,14 @@ public class SysRoleServiceImpl implements SysRoleService {
     public void update(Long id, SysRoleDTO dto) {
         SysRole role = roleMapper.selectById(id);
         if (role == null) {
-            throw new BizException("角色不存在");
+            throw new BizException(ResultCode.ROLE_NOT_FOUND);
         }
         Long count = roleMapper.selectCount(
                 new LambdaQueryWrapper<SysRole>()
                         .eq(SysRole::getRoleKey, dto.getRoleKey())
                         .ne(SysRole::getId, id));
         if (count > 0) {
-            throw new BizException("角色标识已存在");
+            throw new BizException(ResultCode.ROLE_CODE_EXISTS);
         }
         role.setRoleKey(dto.getRoleKey());
         role.setRoleName(dto.getRoleName());
@@ -93,7 +94,7 @@ public class SysRoleServiceImpl implements SysRoleService {
     public void delete(Long id) {
         SysRole role = roleMapper.selectById(id);
         if (role == null) {
-            throw new BizException("角色不存在");
+            throw new BizException(ResultCode.ROLE_NOT_FOUND);
         }
         roleMapper.deleteById(id);
         rolePermissionMapper.delete(new LambdaQueryWrapper<SysRolePermission>()
@@ -107,7 +108,7 @@ public class SysRoleServiceImpl implements SysRoleService {
     public void assignPermissions(Long id, List<Long> permissionIds) {
         SysRole role = roleMapper.selectById(id);
         if (role == null) {
-            throw new BizException("角色不存在");
+            throw new BizException(ResultCode.ROLE_NOT_FOUND);
         }
         rolePermissionMapper.delete(new LambdaQueryWrapper<SysRolePermission>()
                 .eq(SysRolePermission::getRoleId, id));

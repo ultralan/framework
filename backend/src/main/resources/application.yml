@@ -102,7 +102,7 @@ management:
 
 # OpenAPI JSON 导出目录（相对于工作目录）
 openapi:
-  export-dir: api
+  export-dir: test/api
 
 # 通知渠道
 notify:

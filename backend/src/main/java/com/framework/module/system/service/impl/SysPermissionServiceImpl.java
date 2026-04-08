@@ -2,6 +2,7 @@ package com.framework.module.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.module.system.dto.SysPermissionDTO;
 import com.framework.module.system.entity.SysPermission;
 import com.framework.module.system.entity.SysRolePermission;
@@ -35,7 +36,7 @@ public class SysPermissionServiceImpl implements SysPermissionService {
         Long count = permissionMapper.selectCount(
                 new LambdaQueryWrapper<SysPermission>().eq(SysPermission::getPermKey, dto.getPermKey()));
         if (count > 0) {
-            throw new BizException("权限标识已存在");
+            throw new BizException(ResultCode.PERMISSION_CODE_EXISTS);
         }
         SysPermission perm = new SysPermission();
         perm.setPermKey(dto.getPermKey());
@@ -48,14 +49,14 @@ public class SysPermissionServiceImpl implements SysPermissionService {
     public void update(Long id, SysPermissionDTO dto) {
         SysPermission perm = permissionMapper.selectById(id);
         if (perm == null) {
-            throw new BizException("权限不存在");
+            throw new BizException(ResultCode.PERMISSION_NOT_FOUND);
         }
         Long count = permissionMapper.selectCount(
                 new LambdaQueryWrapper<SysPermission>()
                         .eq(SysPermission::getPermKey, dto.getPermKey())
                         .ne(SysPermission::getId, id));
         if (count > 0) {
-            throw new BizException("权限标识已存在");
+            throw new BizException(ResultCode.PERMISSION_CODE_EXISTS);
         }
         perm.setPermKey(dto.getPermKey());
         perm.setPermName(dto.getPermName());
@@ -67,7 +68,7 @@ public class SysPermissionServiceImpl implements SysPermissionService {
     public void delete(Long id) {
         SysPermission perm = permissionMapper.selectById(id);
         if (perm == null) {
-            throw new BizException("权限不存在");
+            throw new BizException(ResultCode.PERMISSION_NOT_FOUND);
         }
         permissionMapper.deleteById(id);
         rolePermissionMapper.delete(new LambdaQueryWrapper<SysRolePermission>()

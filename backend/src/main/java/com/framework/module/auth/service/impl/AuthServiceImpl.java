@@ -6,6 +6,7 @@ import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.framework.common.cache.CacheService;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.module.auth.dto.LoginDTO;
 import com.framework.module.auth.dto.RefreshTokenDTO;
 import com.framework.module.auth.dto.RegisterDTO;
@@ -41,13 +42,13 @@ public class AuthServiceImpl implements AuthService {
         SysUser user = userMapper.selectOne(
                 new LambdaQueryWrapper<SysUser>().eq(SysUser::getUsername, dto.getUsername()));
         if (user == null || !BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-            throw new BizException("用户名或密码错误");
+            throw new BizException(ResultCode.USERNAME_OR_PASSWORD_ERROR);
         }
         if (user.getStatus() != 1) {
-            throw new BizException("账号已被禁用");
+            throw new BizException(ResultCode.ACCOUNT_DISABLED);
         }
         if (StpUtil.isDisable(user.getId())) {
-            throw new BizException("账号已被封禁");
+            throw new BizException(ResultCode.ACCOUNT_BANNED);
         }
 
         StpUtil.login(user.getId());
@@ -61,7 +62,7 @@ public class AuthServiceImpl implements AuthService {
         Long count = userMapper.selectCount(
                 new LambdaQueryWrapper<SysUser>().eq(SysUser::getUsername, dto.getUsername()));
         if (count > 0) {
-            throw new BizException("用户名已存在");
+            throw new BizException(ResultCode.USERNAME_EXISTS);
         }
 
         // 创建用户
@@ -88,16 +89,16 @@ public class AuthServiceImpl implements AuthService {
         String key = REFRESH_KEY_PREFIX + dto.getRefreshToken();
         Long userId = cacheService.get(key, Long.class);
         if (userId == null) {
-            throw new BizException("refreshToken无效或已过期");
+            throw new BizException(ResultCode.REFRESH_TOKEN_INVALID);
         }
         cacheService.delete(key);
 
         if (StpUtil.isDisable(userId)) {
-            throw new BizException("账号已被封禁");
+            throw new BizException(ResultCode.ACCOUNT_BANNED);
         }
         SysUser user = userMapper.selectById(userId);
         if (user == null || user.getStatus() != 1) {
-            throw new BizException("账号不存在或已被禁用");
+            throw new BizException(ResultCode.ACCOUNT_NOT_FOUND_OR_DISABLED);
         }
 
         StpUtil.login(userId);

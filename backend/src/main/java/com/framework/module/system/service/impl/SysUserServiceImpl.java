@@ -4,6 +4,7 @@ import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.module.system.dto.SysUserPageDTO;
 import com.framework.module.system.dto.SysUserUpdateDTO;
 import com.framework.module.system.entity.SysRole;
@@ -48,7 +49,7 @@ public class SysUserServiceImpl implements SysUserService {
     public SysUserVO detail(Long id) {
         SysUser user = userMapper.selectById(id);
         if (user == null) {
-            throw new BizException("用户不存在");
+            throw new BizException(ResultCode.USER_NOT_FOUND);
         }
         return toVO(user);
     }
@@ -58,7 +59,7 @@ public class SysUserServiceImpl implements SysUserService {
     public void update(Long id, SysUserUpdateDTO dto) {
         SysUser user = userMapper.selectById(id);
         if (user == null) {
-            throw new BizException("用户不存在");
+            throw new BizException(ResultCode.USER_NOT_FOUND);
         }
         if (dto.getNickname() != null) {
             user.setNickname(dto.getNickname());
@@ -74,7 +75,7 @@ public class SysUserServiceImpl implements SysUserService {
     public void delete(Long id) {
         SysUser user = userMapper.selectById(id);
         if (user == null) {
-            throw new BizException("用户不存在");
+            throw new BizException(ResultCode.USER_NOT_FOUND);
         }
         userMapper.deleteById(id);
         userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>()
@@ -86,7 +87,7 @@ public class SysUserServiceImpl implements SysUserService {
     public void assignRoles(Long id, List<Long> roleIds) {
         SysUser user = userMapper.selectById(id);
         if (user == null) {
-            throw new BizException("用户不存在");
+            throw new BizException(ResultCode.USER_NOT_FOUND);
         }
         userRoleMapper.delete(new LambdaQueryWrapper<SysUserRole>()
                 .eq(SysUserRole::getUserId, id));
@@ -103,7 +104,7 @@ public class SysUserServiceImpl implements SysUserService {
     public void resetPwd(Long id) {
         SysUser user = userMapper.selectById(id);
         if (user == null) {
-            throw new BizException("用户不存在");
+            throw new BizException(ResultCode.USER_NOT_FOUND);
         }
         user.setPassword(BCrypt.hashpw(DEFAULT_PASSWORD));
         userMapper.updateById(user);

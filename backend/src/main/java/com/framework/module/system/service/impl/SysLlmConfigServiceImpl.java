@@ -2,6 +2,7 @@ package com.framework.module.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.framework.common.exception.BizException;
+import com.framework.common.result.ResultCode;
 import com.framework.common.llm.LlmConfigEntity;
 import com.framework.common.llm.LlmConfigMapper;
 import com.framework.module.system.dto.LlmConfigDTO;
@@ -47,7 +48,7 @@ public class SysLlmConfigServiceImpl implements SysLlmConfigService {
     public void update(Long id, LlmConfigDTO dto) {
         LlmConfigEntity entity = llmConfigMapper.selectById(id);
         if (entity == null) {
-            throw new BizException("配置不存在");
+            throw new BizException(ResultCode.CONFIG_NOT_FOUND);
         }
         entity.setProvider(dto.getProvider());
         entity.setApiUrl(dto.getApiUrl());
@@ -68,7 +69,7 @@ public class SysLlmConfigServiceImpl implements SysLlmConfigService {
     public void delete(Long id) {
         LlmConfigEntity entity = llmConfigMapper.selectById(id);
         if (entity == null) {
-            throw new BizException("配置不存在");
+            throw new BizException(ResultCode.CONFIG_NOT_FOUND);
         }
         llmConfigMapper.deleteById(id);
     }

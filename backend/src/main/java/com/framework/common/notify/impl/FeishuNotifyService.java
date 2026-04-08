@@ -1,9 +1,11 @@
 package com.framework.common.notify.impl;
 
 import cn.hutool.http.HttpRequest;
+import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.framework.common.cache.CacheService;
+import com.framework.common.exception.MarkdownErrorContentFormatter;
 import com.framework.common.notify.NotifyService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +17,7 @@ public class FeishuNotifyService implements NotifyService {
 
     private final String webhookUrl;
     private final CacheService cacheService;
+    private final String activeProfile;
 
     @Override
     @Async
@@ -33,17 +36,40 @@ public class FeishuNotifyService implements NotifyService {
         doSend(title, content);
     }
 
+    private JSONArray buildElements(String content) {
+        JSONArray elements = JSONUtil.createArray();
+        int idx = content.indexOf(MarkdownErrorContentFormatter.STACK_SEPARATOR);
+        if (idx < 0) {
+            elements.put(JSONUtil.createObj().set("tag", "markdown").set("content", content));
+            return elements;
+        }
+        String main = content.substring(0, idx);
+        String stack = content.substring(idx + MarkdownErrorContentFormatter.STACK_SEPARATOR.length());
+        elements.put(JSONUtil.createObj().set("tag", "markdown").set("content", main));
+        elements.put(JSONUtil.createObj()
+                .set("tag", "collapsible_panel")
+                .set("expanded", false)
+                .set("header", JSONUtil.createObj()
+                        .set("title", JSONUtil.createObj()
+                                .set("tag", "plain_text")
+                                .set("content", "堆栈信息 (点击展开)")))
+                .set("elements", JSONUtil.createArray()
+                        .put(JSONUtil.createObj()
+                                .set("tag", "markdown")
+                                .set("content", "```\n" + stack + "\n```"))));
+        return elements;
+    }
+
     private void doSend(String title, String content) {
+        JSONArray elements = buildElements(content);
+
         JSONObject card = JSONUtil.createObj()
                 .set("header", JSONUtil.createObj()
                         .set("title", JSONUtil.createObj()
                                 .set("tag", "plain_text")
                                 .set("content", title))
-                        .set("template", "blue"))
-                .set("elements", JSONUtil.createArray()
-                        .put(JSONUtil.createObj()
-                                .set("tag", "markdown")
-                                .set("content", content)));
+                        .set("template", "dev".equals(activeProfile) ? "yellow" : "red"))
+                .set("elements", elements);
 
         JSONObject body = JSONUtil.createObj()
                 .set("msg_type", "interactive")
